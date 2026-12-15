@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neptus</title>
+<meta name="claude:search" content="Company website for Neptus, a software company in Rabat that builds subscription software for Moroccan businesses, in English, French and Arabic. Visitors pick a language from a labelled globe menu, switch between the two products, Neptus Med for private medical practices and Neptus Food for cafés and restaurants, to change the large product preview, and send a demo request through a form that prepares an email. Light SaaS homepage with indigo, teal and orange accents.">
+<meta name="description" content="Neptus is a software company in Rabat. We build Neptus Med for private medical practices and Neptus Food for cafés and restaurants, in French and Arabic.">
+<meta property="og:title" content="Neptus · Business software built for how Morocco works">
+<meta property="og:description" content="Neptus Med for private medical practices, Neptus Food for cafés and restaurants. Made in Rabat.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+:root{color-scheme:light;
+  --bg:#F5F7FA;--card:#FFFFFF;--raised:#ECEFF4;--line:rgba(17,24,39,.08);--line2:rgba(17,24,39,.14);
+  --ink:#111827;--sec:#4B5565;--mute:#6B7487;
+  --accent:#4338CA;--accent-soft:#EEF0FB;
+  --med:#0F766E;--med-soft:#DDF3EE;--food:#C2410C;--food-soft:#FDEBDD;--rose:#BE185D;--rose-soft:#FCE7F1;
+  --night:#0B0D14;--night-2:#151927;
+  --ok:#16A34A;--ok-soft:#E8F5EC;--warn:#B45309;--warn-soft:#FBF1E4;--err:#DC2626;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --shadow-s:0 1px 2px rgba(0,0,0,.05);--shadow-f:0 8px 24px rgba(0,0,0,.06);
+  --font:Geist,"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif}
+:root:lang(ar){--font:"IBM Plex Sans Arabic",Geist,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:24px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+[dir=rtl] .flip-x{transform:scaleX(-1)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* text styles */
+.heading-1{font-size:60px;line-height:60px;font-weight:500;letter-spacing:-0.03em}
+.heading-2{font-size:48px;line-height:48px;font-weight:500;letter-spacing:-0.02em}
+.heading-3{font-size:36px;line-height:40px;font-weight:500;letter-spacing:-0.02em}
+.heading-5{font-size:24px;line-height:32px;font-weight:500}
+.heading-6{font-size:20px;line-height:28px;font-weight:500}
+.title-2{font-size:18px;line-height:28px;font-weight:400}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.title-4{font-size:14px;line-height:20px;font-weight:500}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.button-md{font-size:16px;line-height:24px;font-weight:500}
+.button-sm{font-size:14px;line-height:20px;font-weight:500}
+.caption-4{font-size:12px;line-height:16px;font-weight:500}
+.caption-5{font-size:12px;line-height:16px;font-weight:400}
+h1,h2,h3,.title-2{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.sec{color:var(--sec)}.mute{color:var(--mute)}
+:lang(ar) *{letter-spacing:0!important}
+:lang(ar) .heading-1{line-height:1.3}
+:lang(ar) .heading-2,:lang(ar) .heading-3{line-height:1.35}
+:lang(ar) .heading-5,:lang(ar) .heading-6{line-height:1.5}
+:lang(ar) .body-3,:lang(ar) .title-2,:lang(ar) .title-3,:lang(ar) dd{line-height:1.75}
+:lang(ar) .body-6,:lang(ar) .title-4,:lang(ar) .button-sm{font-size:15px;line-height:1.7}
+:lang(ar) .caption-4,:lang(ar) .caption-5,:lang(ar) .eyebrow{font-size:13px;line-height:1.6}
+
+/* layout */
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+section{padding:96px 0}
+.white{background:var(--card);border-block:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-size:14px;line-height:20px;font-weight:500}
+.sec-head{max-width:680px;display:grid;gap:16px;margin-bottom:48px}
+.skip{position:absolute;inset-inline-start:16px;top:-64px;z-index:100;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;transition:transform .3s var(--ease)}
+.skip:focus{transform:translateY(80px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;min-height:44px;border-radius:10px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),color .2s var(--ease),opacity .2s var(--ease)}
+.btn:active{transform:scale(0.98)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#273244}
+.btn-secondary{background:var(--card);color:var(--ink);border-color:var(--line2);box-shadow:var(--shadow-s)}
+.btn-secondary:hover{background:var(--raised)}
+.btn-light{background:#fff;color:var(--accent)}
+.btn-light:hover{background:var(--accent-soft)}
+.btn-ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost-light:hover{background:rgba(255,255,255,.1)}
+.btn-sm{min-height:36px;padding:8px 12px;border-radius:8px}
+.btn[aria-busy=true]{opacity:.6;pointer-events:none}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:16px;padding:8px;padding-inline-start:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow-s);width:max-content;max-width:calc(100% - 32px)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:Geist,sans-serif;font-size:18px;line-height:24px;font-weight:600;margin-inline-end:8px}
+.brand img{width:28px;height:28px}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links > a,.dd-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:8px;border:0;background:transparent;text-decoration:none;color:var(--sec);cursor:pointer;font-size:14px;line-height:20px;font-weight:500;transition:color .2s var(--ease),background-color .2s var(--ease)}
+.nav-links > a:hover,.dd-btn:hover,.dd-btn[aria-expanded=true]{color:var(--ink);background:var(--raised)}
+.nav-links > a[aria-current=true]{color:var(--ink);background:var(--raised)}
+.dd-btn .ph-caret-down{font-size:12px;transition:transform .2s var(--ease)}
+.dd-btn[aria-expanded=true] .ph-caret-down{transform:rotate(180deg)}
+.nav-end{display:flex;align-items:center;gap:8px;margin-inline-start:8px}
+.dd{position:relative}
+.dd-panel{position:absolute;top:calc(100% + 12px);inset-inline-start:0;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(17,24,39,.12);padding:8px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.dd-panel.open{opacity:1;transform:none;pointer-events:auto}
+.prod-panel{width:400px}
+.dd-item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:10px;text-decoration:none;transition:background-color .2s var(--ease)}
+.dd-item:hover{background:var(--bg)}
+.dd-item b{display:block;font-weight:500;font-size:15px;line-height:20px}
+.dd-item small{display:block;color:var(--mute);font-size:13px;line-height:20px}
+.dd-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding:12px;border-top:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:14px;line-height:20px;font-weight:500}
+.tile{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;font-size:20px;flex:none}
+.tile.med{background:var(--med-soft);color:var(--med)}
+.tile.food{background:var(--food-soft);color:var(--food)}
+.tile.ask{background:var(--accent-soft);color:var(--accent)}
+
+/* language picker */
+.lang-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-size:14px;line-height:20px;font-weight:500;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+.lang-btn:hover,.lang-btn[aria-expanded=true]{background:var(--raised)}
+.lang-btn .ph-globe{font-size:18px;color:var(--accent)}
+.lang-btn .ph-caret-down{font-size:12px;color:var(--mute)}
+.lang-code{display:none}
+.lang-panel{inset-inline-start:auto;inset-inline-end:0;width:220px;padding:4px}
+.lang-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:transparent;cursor:pointer;text-align:start;font-size:15px;line-height:20px;transition:background-color .2s var(--ease)}
+.lang-opt:hover{background:var(--bg)}
+.lang-opt[aria-checked=true]{background:var(--accent-soft);color:var(--accent);font-weight:500}
+.lang-opt i{visibility:hidden}
+.lang-opt[aria-checked=true] i{visibility:visible}
+.lang-opt[lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.menu-btn{display:none;width:44px;height:44px;border:0;border-radius:8px;background:transparent;cursor:pointer;position:relative}
+.menu-btn span{position:absolute;left:12px;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .4s var(--ease),opacity .2s var(--ease)}
+.menu-btn span:nth-child(1){top:16px}.menu-btn span:nth-child(2){top:21px}.menu-btn span:nth-child(3){top:26px}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(245,247,250,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:104px 24px 40px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet > *{opacity:0;transform:translateY(24px);transition:transform .5s var(--ease),opacity .5s var(--ease)}
+.sheet.open > *{opacity:1;transform:none}
+.sheet > a.big{padding:8px 0;text-decoration:none}
+.sheet .dd-item{background:var(--card);border:1px solid var(--line)}
+.sheet .btn{margin-top:16px}
+
+/* hero */
+.hero{padding:128px 0 0;background:var(--accent-soft)}
+.hero-copy{display:grid;gap:24px;justify-items:center;text-align:center;max-width:880px;margin:0 auto}
+.hero-copy h1{max-width:840px}
+.hero-copy .lede{max-width:680px}
+.news{display:inline-flex;align-items:center;gap:8px;padding:4px;padding-inline-end:12px;border-radius:9999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--sec);transition:border-color .2s var(--ease),color .2s var(--ease)}
+.news:hover{border-color:rgba(67,56,202,.35);color:var(--ink)}
+.news b{font-weight:500;background:var(--accent);color:#fff;border-radius:9999px;padding:2px 8px}
+.news i{color:var(--accent)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ctas{justify-content:center}
+
+/* product switch, used in hero and products section */
+.switch-wrap{display:grid;justify-items:center;gap:12px;margin-top:40px}
+.switch{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.sw{display:grid;grid-template-columns:32px auto;column-gap:12px;align-items:center;text-align:start;border:0;background:transparent;border-radius:12px;padding:8px 16px;padding-inline-start:8px;min-height:56px;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.sw .tile{grid-row:span 2;width:32px;height:32px;border-radius:8px;font-size:18px}
+.sw b{font-weight:500;font-size:15px;line-height:20px}
+.sw small{font-size:12px;line-height:16px;color:var(--mute);transition:color .3s var(--ease)}
+.sw:hover{background:var(--bg)}
+.sw[aria-selected=true]{background:var(--ink);color:#fff}
+.sw[aria-selected=true] small{color:#A3A9B8}
+.sw-cap{color:var(--sec)}
+
+.stage{--p:var(--med);margin-top:24px;background:var(--p);border-radius:24px 24px 0 0;padding:40px 40px 0;transition:background-color .5s var(--ease)}
+.stage[data-p=food]{--p:var(--food)}
+.stage .win{max-width:1080px;margin:0 auto;border-radius:16px 16px 0 0;border-bottom:0;box-shadow:0 -8px 48px rgba(0,0,0,.22)}
+.stage .win:not([hidden]){animation:win-in .5s var(--ease)}
+@keyframes win-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-note{padding:12px 0;text-align:center;color:var(--mute)}
+
+/* mock app windows (always left to right, French sample data) */
+.win{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-f);overflow:hidden;direction:ltr;text-align:left;font-family:Geist,sans-serif}
+.win-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;padding:0 16px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:8px}.dots b{width:8px;height:8px;border-radius:9999px;background:var(--raised);border:1px solid var(--line2)}
+.wb3{display:grid;grid-template-columns:176px minmax(0,1fr) 288px}
+.wb2{display:grid;grid-template-columns:minmax(0,1fr) 312px}
+.side{border-right:1px solid var(--line);padding:12px 8px;display:grid;gap:2px;align-content:start;background:#FAFBFC}
+.side span{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:6px;color:var(--sec);font-size:14px}
+.side span i{font-size:16px;color:var(--mute)}
+.side span.on{background:var(--raised);color:var(--ink)}
+.side span.on i{color:var(--ink)}
+.day{padding:16px;display:grid;gap:8px;align-content:start}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.appt{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:4px 12px;border-radius:8px;border:1px solid var(--line)}
+.appt.now{border-color:rgba(15,118,110,.3);background:var(--med-soft)}
+.appt.now .mono{color:var(--med)}
+.who{display:grid}
+.who small{font-size:12px;line-height:16px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;background:var(--raised);color:var(--sec)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.med{background:#fff;color:var(--med)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.sync{display:inline-flex;align-items:center;gap:6px;color:var(--sec)}
+.sync::before{content:"";width:6px;height:6px;border-radius:9999px;background:var(--ok)}
+.sync.off::before{background:var(--warn)}
+.aside{border-left:1px solid var(--line);padding:16px;display:grid;gap:16px;align-content:start;background:#FAFBFC}
+.pt-head{display:flex;align-items:center;gap:12px}
+.ini{width:40px;height:40px;border-radius:9999px;display:grid;place-items:center;background:var(--med-soft);color:var(--med);font-weight:500;font-size:14px;flex:none}
+.kv{display:grid;gap:8px;margin:0}
+.kv div{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:20px}
+.kv dt{color:var(--mute)}
+.kv dd{text-align:right;font-weight:500}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:8px;font-size:13px;font-weight:500;background:var(--med);color:#fff}
+.pbtn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.pbtn.food{background:var(--food)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 120px 72px;gap:16px;align-items:center;min-height:48px;padding:4px 12px;border-radius:8px;border:1px solid var(--line)}
+.srow .q{text-align:right}
+.bar{height:4px;border-radius:9999px;background:var(--raised);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:9999px;background:var(--food)}
+.bar b.low{background:var(--warn)}
+.bubble{background:#E7F7EE;border-radius:12px 12px 12px 4px;padding:12px;font-size:13px;line-height:20px;white-space:pre-line}
+.bubble-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--mute);margin-top:4px}
+.bubble-meta i{color:#2563EB}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* trust strip */
+.strip{padding:32px 0;background:var(--card);border-bottom:1px solid var(--line)}
+.strip-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.strip ul{display:flex;flex-wrap:wrap;gap:12px 32px}
+.strip li{display:inline-flex;align-items:center;gap:8px;color:var(--sec)}
+.strip li i{font-size:18px;color:var(--mute)}
+
+/* problem / solution */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.vs > div{padding:32px;display:grid;gap:24px;align-content:start}
+.vs > div + div{border-inline-start:1px solid var(--line);background:var(--accent-soft)}
+.vs ul{display:grid;gap:16px}
+.vs li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
+.vs li i{font-size:18px;margin-top:3px;color:var(--mute)}
+.vs .good li i{color:var(--accent)}
+
+/* products */
+.prod-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.prod-head .sec-head{margin-bottom:0}
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.product:not([hidden]){animation:win-in .5s var(--ease)}
+.p-copy{display:grid;gap:24px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.feat li{display:grid;gap:4px}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:16px;border-top:1px solid var(--line)}
+.facts-row > span{display:inline-flex;gap:8px;align-items:center;color:var(--sec)}
+.facts-row i{font-size:16px}
+.med .eyebrow,.med .facts-row i{color:var(--med)}
+.food .eyebrow,.food .facts-row i{color:var(--food)}
+.med > figure{box-shadow:0 0 0 24px var(--med-soft);margin:24px}
+.food > figure{box-shadow:0 0 0 24px var(--food-soft);margin:24px}
+.p-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:8px;vertical-align:1px}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:start;padding:16px 24px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+thead th{font-size:14px;line-height:20px;font-weight:500;color:var(--mute);background:#FAFBFC}
+thead th:nth-child(2){color:var(--med)}thead th:nth-child(3){color:var(--food)}
+tbody th{font-weight:500;color:var(--sec);font-size:14px;line-height:20px;width:28%}
+td{font-size:14px;line-height:20px}
+:lang(ar) td,:lang(ar) th{font-size:15px;line-height:1.7}
+
+/* security */
+.dark{background:var(--night);color:#EEF0F5}
+.dark .sec{color:#A3A9B8}
+.dark .eyebrow{color:#A5B4FC}
+.sec-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.spec{border:1px solid rgba(255,255,255,.08);border-radius:16px;background:var(--night-2);overflow:hidden}
+.spec li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:16px;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+.spec li:last-child{border-bottom:0}
+.spec i{font-size:20px;color:#A5B4FC;margin-top:2px}
+.spec li div{display:grid;gap:4px}
+
+/* tagline */
+.tagline{padding:128px 0;background:var(--accent)}
+.tagline p{max-width:880px}
+.tagline .w{color:rgba(255,255,255,.3);transition:color .5s var(--ease)}
+.tagline .w.on{color:#fff}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2)}
+.step{padding:32px;padding-inline-start:0;display:grid;gap:12px;align-content:start}
+.step + .step{padding-inline-start:32px;border-inline-start:1px solid var(--line)}
+.step-n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.step:nth-child(2) .step-n{background:var(--med-soft);color:var(--med)}
+.step:nth-child(3) .step-n{background:var(--food-soft);color:var(--food)}
+
+/* principles */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
+.rules li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+.rules i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;font-size:20px}
+.rules li:nth-child(1) i{background:var(--accent-soft);color:var(--accent)}
+.rules li:nth-child(2) i{background:var(--med-soft);color:var(--med)}
+.rules li:nth-child(3) i{background:var(--food-soft);color:var(--food)}
+.rules li:nth-child(4) i{background:var(--rose-soft);color:var(--rose)}
+.rules li div{display:grid;gap:8px}
+
+/* company */
+.company{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
+.company-copy{display:grid;gap:24px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:16px}
+.fig{padding:20px 24px;display:flex;flex-direction:column-reverse;gap:4px;justify-content:flex-end}
+.fig + .fig{border-inline-start:1px solid var(--line)}
+.fig .n{font-size:30px;line-height:36px;font-weight:500}
+.fig:nth-child(1) .n{color:var(--accent)}.fig:nth-child(2) .n{color:var(--med)}.fig:nth-child(3) .n{color:var(--food)}
+.todo{color:var(--warn)!important}
+.planet-card{background:var(--night);border-radius:24px;padding:48px;display:grid;place-items:center;gap:24px;color:#EEF0F5}
+.planet-card img{width:100%;max-width:320px;height:auto;aspect-ratio:1}
+.planet-card figcaption{color:#A3A9B8;text-align:center}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.person{display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.avatar{width:40px;height:40px;border-radius:9999px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-family:Geist,sans-serif;font-size:14px;line-height:20px;font-weight:500;flex:none}
+.avatar.alt{background:var(--med-soft);color:var(--med)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+.faq{display:grid;border-top:1px solid var(--line2)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;min-height:64px;transition:color .2s var(--ease)}
+.faq summary:hover{color:var(--accent)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{transition:transform .3s var(--ease);flex:none;color:var(--mute)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq dd{padding:0 0 24px;padding-inline-end:48px;color:var(--sec)}
+
+/* closing band */
+.cta-band{background:var(--night);color:#fff;padding:96px 0}
+.cta-band .inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.cta-band p{color:#A3A9B8}
+
+/* demo request */
+#contact{background:var(--accent-soft)}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.contact-copy{display:grid;gap:24px}
+.next{display:grid;gap:16px;padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.next ol{display:grid;gap:16px;counter-reset:n}
+.next li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;color:var(--sec)}
+.next li::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;background:var(--accent-soft);color:var(--accent);font-family:"Geist Mono",monospace;font-size:14px;font-weight:500}
+.c-list{display:grid;gap:12px}
+.c-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;color:var(--sec)}
+.c-list i{font-size:18px;color:var(--mute);margin-top:3px}
+.form-card{border:1px solid var(--line);border-radius:24px;padding:32px;background:var(--card);box-shadow:var(--shadow-f)}
+form{display:grid;gap:24px}
+.field{display:grid;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px}
+.lbl{font-size:14px;line-height:20px;font-weight:500}
+.lbl small{font-weight:400;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;min-height:44px;width:100%;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+input[type=email],input[type=tel]{direction:ltr}
+[dir=rtl] input[type=email],[dir=rtl] input[type=tel]{text-align:end}
+textarea{min-height:96px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:rgba(17,24,39,.28)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--card)}
+.err{color:var(--err);font-size:12px;line-height:16px;min-height:16px}
+.err:empty{min-height:0}
+[aria-invalid=true]{border-color:var(--err)}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.pick label{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;align-items:center;padding:12px;border:1px solid var(--line2);border-radius:12px;cursor:pointer;background:var(--bg);transition:border-color .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.pick label:hover{border-color:rgba(17,24,39,.28)}
+.pick .tile{grid-row:span 2;width:32px;height:32px;border-radius:8px;font-size:18px}
+.pick b{font-weight:500;font-size:14px;line-height:20px}
+.pick small{font-size:12px;line-height:16px;color:var(--mute)}
+.pick input,.chips input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pick label:has(input:checked){border-color:var(--ink);background:var(--card);box-shadow:0 0 0 1px var(--ink)}
+.pick label:has(input:focus-visible),.chips label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid var(--line2);border-radius:9999px;cursor:pointer;background:var(--bg);font-size:14px;line-height:20px;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
+.chips label:hover{border-color:rgba(17,24,39,.28)}
+.chips label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid var(--line)}
+.form-foot p{max-width:320px}
+.form-foot a{color:var(--accent)}
+.panel-done{display:grid;gap:16px}
+.done-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:var(--ok-soft);color:var(--ok)}
+.done-icon.mail{background:var(--accent-soft);color:var(--accent)}
+.panel-done pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:20px;color:var(--sec);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0;max-height:280px;overflow:auto}
+.send-err{color:var(--err)}
+
+/* footer */
+footer{background:var(--night);color:#EEF0F5;padding:64px 0 32px}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot h3{font-size:14px;line-height:20px;font-weight:500;margin-bottom:12px;color:#fff}
+.foot ul{display:grid;gap:8px}
+.foot a{text-decoration:none;color:#A3A9B8;font-size:14px;line-height:20px;transition:color .2s var(--ease)}
+.foot a:hover{color:#fff}
+.foot-lang{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--night-2);width:max-content;max-width:100%}
+.foot-lang button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:#A3A9B8;min-height:36px;padding:0 12px;border-radius:8px;cursor:pointer;font-size:14px;line-height:20px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.foot-lang button:hover{color:#fff}
+.foot-lang button[aria-pressed=true]{background:#2A3044;color:#fff}
+.foot-lang button[lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);color:#7A8296}
+
+@media (max-width:1100px){
+  .heading-1{font-size:48px;line-height:48px}
+  .wb3{grid-template-columns:minmax(0,1fr) 272px}
+  .wb3 .side{display:none}
+}
+@media (max-width:960px){
+  .nav-links,.nav-end > .btn{display:none}
+  .menu-btn{display:block}
+  .nav{width:calc(100% - 32px);justify-content:space-between;gap:8px}
+  .nav-end{margin-inline-start:auto}
+  .hero{padding-top:112px}
+  .product,.company,.contact,.sec-grid,.faq-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .vs{grid-template-columns:minmax(0,1fr)}
+  .vs > div + div{border-inline-start:0;border-top:1px solid var(--line)}
+  .steps{grid-template-columns:minmax(0,1fr);border-top:0}
+  .step,.step + .step{padding:24px 0;border-inline-start:0;border-top:1px solid var(--line2)}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig:nth-child(3){border-inline-start:0}
+  .fig:nth-child(n+3){border-top:1px solid var(--line)}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta-band .inner{grid-template-columns:minmax(0,1fr)}
+  section{padding:80px 0}
+  .tagline{padding:96px 0}
+  .heading-1{font-size:36px;line-height:40px}
+  .heading-2,.heading-3{font-size:30px;line-height:36px}
+  .stage{padding:24px 24px 0}
+  .wb2{grid-template-columns:minmax(0,1fr)}
+  .wb2 .aside{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .lang-name{display:none}.lang-code{display:inline}
+  .lang-btn{padding:0 8px}
+  .feat,.grid2,.team,.rules,.pick{grid-template-columns:minmax(0,1fr)}
+  .vs > div,.form-card{padding:24px}
+  .stage{padding:16px 16px 0;border-radius:16px 16px 0 0}
+  .wb3{grid-template-columns:minmax(0,1fr)}
+  .wb3 .aside{display:none}
+  .appt:nth-child(n+5){display:none}
+  .srow{grid-template-columns:minmax(0,1fr) 56px 64px}
+  .srow:nth-child(n+5){display:none}
+  .switch{display:flex;width:100%}
+  .sw{flex:1;padding:8px;grid-template-columns:24px auto;column-gap:8px}
+  .sw .tile{width:24px;height:24px;font-size:14px;border-radius:6px}
+  .sw small{display:none}
+  .sw .tile{grid-row:auto}
+  .med > figure,.food > figure{margin:12px}
+  .med > figure{box-shadow:0 0 0 12px var(--med-soft)}
+  .food > figure{box-shadow:0 0 0 12px var(--food-soft)}
+  .planet-card{padding:32px}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .prod-panel{width:calc(100vw - 48px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+  .reveal,.sheet > *{transform:none!important;transition:opacity .3s linear}
+  .tagline .w{color:#fff}
+}
+</style>
+</head>
+<body>
+<a class="skip button-sm" href="#main" data-i18n="skip">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Neptus"><img src="assets/favicon.png" alt="" width="28" height="28">Neptus</a>
+  <div class="nav-links">
+    <div class="dd" data-dd>
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="prod-panel"><span data-i18n="nav.products">Products</span><i class="ph ph-caret-down"></i></button>
+      <div class="dd-panel prod-panel" id="prod-panel">
+        <a class="dd-item" href="#products" data-product="med"><span class="tile med"><i class="ph ph-stethoscope"></i></span><span><b>Neptus Med</b><small data-i18n="menu.med.d">Practice management for private doctors</small></span></a>
+        <a class="dd-item" href="#products" data-product="food"><span class="tile food"><i class="ph ph-coffee"></i></span><span><b>Neptus Food</b><small data-i18n="menu.food.d">Stock and supplier orders for cafés and restaurants</small></span></a>
+        <a class="dd-foot" href="#glance"><span data-i18n="menu.compare">Compare products</span><i class="ph ph-arrow-right flip-x"></i></a>
+      </div>
+    </div>
+    <a href="#security" data-i18n="nav.security">Security</a>
+    <a href="#company" data-i18n="nav.company">Company</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+  </div>
+  <div class="nav-end">
+    <div class="dd" data-dd>
+      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-panel" data-i18n-aria="lang.label" aria-label="Language"><i class="ph ph-globe"></i><span class="lang-name" id="lang-name">English</span><span class="lang-code" id="lang-code">EN</span><i class="ph ph-caret-down"></i></button>
+      <div class="dd-panel lang-panel" id="lang-panel" role="menu">
+        <button class="lang-opt" type="button" role="menuitemradio" data-l="en" lang="en" aria-checked="true"><span>English</span><i class="ph ph-check"></i></button>
+        <button class="lang-opt" type="button" role="menuitemradio" data-l="fr" lang="fr" aria-checked="false"><span>Français</span><i class="ph ph-check"></i></button>
+        <button class="lang-opt" type="button" role="menuitemradio" data-l="ar" lang="ar" aria-checked="false"><span>العربية</span><i class="ph ph-check"></i></button>
+      </div>
+    </div>
+    <a class="btn btn-primary btn-sm button-sm" href="#contact" data-i18n="cta.demo">Book a demo</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <a class="dd-item" href="#products" data-product="med"><span class="tile med"><i class="ph ph-stethoscope"></i></span><span><b>Neptus Med</b><small data-i18n="menu.med.d">Practice management for private doctors</small></span></a>
+  <a class="dd-item" href="#products" data-product="food"><span class="tile food"><i class="ph ph-coffee"></i></span><span><b>Neptus Food</b><small data-i18n="menu.food.d">Stock and supplier orders for cafés and restaurants</small></span></a>
+  <a class="big heading-5" href="#security" data-i18n="nav.security">Security</a>
+  <a class="big heading-5" href="#company" data-i18n="nav.company">Company</a>
+  <a class="big heading-5" href="#faq" data-i18n="nav.faq">FAQ</a>
+  <a class="btn btn-primary button-md" href="#contact" data-i18n="cta.demo">Book a demo</a>
+</div>
+
+<main id="main">
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <a class="news caption-4" href="#products" data-product="med"><b data-i18n="news.tag">New</b><span data-i18n="news.text">Neptus Med for Windows, with offline mode</span><i class="ph ph-arrow-right flip-x"></i></a>
+      <h1 class="heading-1" data-i18n="hero.h1">Business software built for how Morocco works</h1>
+      <p class="lede title-2 sec" data-i18n="hero.sub">Neptus makes subscription software for medical practices, cafés and restaurants. In French and Arabic, connected to WhatsApp, and in Neptus Med, still working when the internet is not.</p>
+      <div class="ctas">
+        <a class="btn btn-primary button-md" href="#contact" data-i18n="cta.demo">Book a demo</a>
+        <a class="btn btn-secondary button-md" href="#products" data-i18n="cta.explore">Explore products</a>
+      </div>
+    </div>
+
+    <div class="switch-wrap">
+      <div class="switch" role="tablist" data-i18n-aria="nav.products" aria-label="Products">
+        <button class="sw" type="button" role="tab" data-p="med" aria-selected="true" aria-controls="stage"><span class="tile med"><i class="ph ph-stethoscope"></i></span><b>Neptus Med</b><small data-i18n="tab.med.s">For doctors</small></button>
+        <button class="sw" type="button" role="tab" data-p="food" aria-selected="false" aria-controls="stage" tabindex="-1"><span class="tile food"><i class="ph ph-coffee"></i></span><b>Neptus Food</b><small data-i18n="tab.food.s">For cafés and restaurants</small></button>
+      </div>
+      <p class="sw-cap body-6" id="sw-cap" data-i18n="hero.med.cap">Agenda, patient files and prescriptions for private practices</p>
+    </div>
+
+    <div class="stage" id="stage" data-p="med" role="tabpanel">
+      <!-- Neptus Med preview -->
+      <figure class="win" data-show="med" aria-hidden="true">
+        <div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Neptus Med · Agenda</span><span class="sync caption-4">Synchronisé</span></div>
+        <div class="wb3">
+          <div class="side">
+            <span class="on"><i class="ph ph-calendar-blank"></i>Agenda</span>
+            <span><i class="ph ph-users"></i>Patients</span>
+            <span><i class="ph ph-prescription"></i>Ordonnances</span>
+            <span><i class="ph ph-receipt"></i>Caisse</span>
+            <span><i class="ph ph-chat-circle"></i>Messages</span>
+            <span><i class="ph ph-gear-six"></i>Réglages</span>
+          </div>
+          <div class="day">
+            <div class="day-head"><span class="title-3">Mardi 15 décembre</span><span class="caption-5 mute mono">6 rendez vous</span></div>
+            <div class="appt"><span class="mono body-6 mute">09:00</span><span class="who"><span class="title-4">Salma Bennani</span><small>Contrôle</small></span><span class="chip ok">Arrivée</span></div>
+            <div class="appt now"><span class="mono body-6">09:30</span><span class="who"><span class="title-4">Youssef El Amrani</span><small>Consultation</small></span><span class="chip med">En consultation</span></div>
+            <div class="appt"><span class="mono body-6 mute">10:15</span><span class="who"><span class="title-4">Khadija Tazi</span><small>Première visite</small></span><span class="chip">Réservé en ligne</span></div>
+            <div class="appt"><span class="mono body-6 mute">11:00</span><span class="who"><span class="title-4">Omar Chraibi</span><small>Contrôle</small></span><span class="chip warn">Rappel envoyé</span></div>
+            <div class="appt"><span class="mono body-6 mute">11:45</span><span class="who"><span class="title-4">Nadia Alaoui</span><small>Consultation</small></span><span class="chip">Confirmé</span></div>
+            <div class="appt"><span class="mono body-6 mute">12:30</span><span class="who"><span class="title-4">Hamid Berrada</span><small>Contrôle</small></span><span class="chip">Confirmé</span></div>
+          </div>
+          <div class="aside">
+            <div class="pt-head"><span class="ini">YE</span><div class="who"><span class="title-4">Youssef El Amrani</span><small>41 ans · Dossier 00352</small></div></div>
+            <dl class="kv">
+              <div><dt>Motif</dt><dd>Consultation</dd></div>
+              <div><dt>Dernière visite</dt><dd class="mono">12/11</dd></div>
+              <div><dt>Allergie</dt><dd>Pénicilline</dd></div>
+              <div><dt>À encaisser</dt><dd class="mono">250 MAD</dd></div>
+            </dl>
+            <div style="display:grid;gap:8px">
+              <span class="pbtn"><i class="ph ph-prescription"></i>Nouvelle ordonnance</span>
+              <span class="pbtn ghost"><i class="ph ph-whatsapp-logo"></i>Rappel WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <!-- Neptus Food preview -->
+      <figure class="win" data-show="food" aria-hidden="true" hidden>
+        <div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Neptus Food · Stock</span><span class="chip warn">2 à commander</span></div>
+        <div class="wb2">
+          <div class="day">
+            <div class="day-head"><span class="title-3">Café · Inventaire du 15 déc.</span><span class="caption-5 mute mono">48 produits</span></div>
+            <div class="srow"><span class="who"><span class="title-4">Café en grains</span><small>Boissons</small></span><span class="bar"><b style="width:72%"></b></span><span class="q mono body-6 mute">7,2 kg</span></div>
+            <div class="srow"><span class="who"><span class="title-4">Lait demi écrémé</span><small>Frais</small></span><span class="bar"><b class="low" style="width:18%"></b></span><span class="q mono body-6" style="color:var(--warn)">9 L</span></div>
+            <div class="srow"><span class="who"><span class="title-4">Croissants surgelés</span><small>Viennoiserie</small></span><span class="bar"><b style="width:54%"></b></span><span class="q mono body-6 mute">43 pcs</span></div>
+            <div class="srow"><span class="who"><span class="title-4">Beurre doux</span><small>Frais</small></span><span class="bar"><b class="low" style="width:14%"></b></span><span class="q mono body-6" style="color:var(--warn)">0,8 kg</span></div>
+            <div class="srow"><span class="who"><span class="title-4">Thé vert</span><small>Boissons</small></span><span class="bar"><b style="width:81%"></b></span><span class="q mono body-6 mute">3,4 kg</span></div>
+            <div class="srow"><span class="who"><span class="title-4">Sucre en morceaux</span><small>Épicerie</small></span><span class="bar"><b style="width:46%"></b></span><span class="q mono body-6 mute">6 kg</span></div>
+          </div>
+          <div class="aside">
+            <div class="who"><span class="title-4">Commande · Laiterie Atlas</span><small>Livraison demain, 8:00</small></div>
+            <div>
+              <div class="bubble">Bonjour, commande pour demain matin :
+• Lait demi écrémé, 24 L
+• Beurre doux, 2 kg
+Merci</div>
+              <div class="bubble-meta"><span class="mono">09:42</span><i class="ph ph-checks"></i></div>
+            </div>
+            <span class="pbtn food"><i class="ph ph-whatsapp-logo"></i>Envoyer sur WhatsApp</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</header>
+<p class="hero-note caption-5" data-i18n="hero.note">Product screens show sample data</p>
+
+<!-- Platform strip -->
+<div class="strip">
+  <div class="wrap strip-in">
+    <span class="title-4" data-i18n="strip.label">One platform, made for Morocco</span>
+    <ul class="body-6">
+      <li><i class="ph ph-desktop"></i><span data-i18n="strip.1">Web and Windows</span></li>
+      <li><i class="ph ph-whatsapp-logo"></i><span data-i18n="strip.2">WhatsApp built in</span></li>
+      <li><i class="ph ph-translate"></i><span data-i18n="strip.3">French, Arabic, English</span></li>
+      <li><i class="ph ph-wifi-slash"></i><span data-i18n="strip.4">Works offline</span></li>
+      <li><i class="ph ph-lock-key"></i><span data-i18n="strip.5">Encrypted backups</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Problem to solution -->
+<section aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="why.eyebrow">Why Neptus</span>
+      <h2 id="why-h" class="heading-2" data-i18n="why.h">One app instead of a notebook, a spreadsheet and five WhatsApp groups</h2>
+      <p class="title-2 sec" data-i18n="why.p">Small businesses in Morocco run on tools that never share what they know. So the same facts get copied again and again, and nobody sees the full picture.</p>
+    </div>
+    <div class="vs reveal">
+      <div>
+        <h3 class="heading-6" data-i18n="why.today">Today</h3>
+        <ul class="body-3 sec">
+          <li><i class="ph ph-x"></i><span data-i18n="why.t1">Appointments in a paper agenda, stock counted on a sheet by the fridge</span></li>
+          <li><i class="ph ph-x"></i><span data-i18n="why.t2">Orders and reminders lost in personal WhatsApp chats</span></li>
+          <li><i class="ph ph-x"></i><span data-i18n="why.t3">Imported software made for another country and another language</span></li>
+          <li><i class="ph ph-x"></i><span data-i18n="why.t4">Problems found at the end of the month, not when they start</span></li>
+        </ul>
+      </div>
+      <div class="good">
+        <h3 class="heading-6" data-i18n="why.with">With Neptus</h3>
+        <ul class="body-3">
+          <li><i class="ph ph-check"></i><span data-i18n="why.w1">One app for the whole team, on the computer and the phone</span></li>
+          <li><i class="ph ph-check"></i><span data-i18n="why.w2">WhatsApp built in, where your clients and suppliers already are</span></li>
+          <li><i class="ph ph-check"></i><span data-i18n="why.w3">Made in Morocco, in French and Arabic, with local formats</span></li>
+          <li><i class="ph ph-check"></i><span data-i18n="why.w4">Clear numbers every morning, so you act before problems grow</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="white" aria-labelledby="prod-h">
+  <div class="wrap">
+    <div class="prod-head reveal">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="prod.eyebrow">Products</span>
+        <h2 id="prod-h" class="heading-2" data-i18n="prod.h">Each product is built for one trade</h2>
+        <p class="title-2 sec" data-i18n="prod.p">We go deep on one kind of business at a time, so every screen matches how that team already works.</p>
+      </div>
+      <div class="switch" role="tablist" data-i18n-aria="nav.products" aria-label="Products">
+        <button class="sw" type="button" role="tab" data-p="med" aria-selected="true" aria-controls="panel-med"><span class="tile med"><i class="ph ph-stethoscope"></i></span><b>Neptus Med</b><small data-i18n="tab.med.s">For doctors</small></button>
+        <button class="sw" type="button" role="tab" data-p="food" aria-selected="false" aria-controls="panel-food" tabindex="-1"><span class="tile food"><i class="ph ph-coffee"></i></span><b>Neptus Food</b><small data-i18n="tab.food.s">For cafés and restaurants</small></button>
+      </div>
+    </div>
+
+    <article class="product med reveal" role="tabpanel" id="panel-med" data-show="med">
+      <div class="p-copy">
+        <span class="eyebrow" data-i18n="med.eyebrow">For private medical practices</span>
+        <h3 class="heading-3">Neptus Med</h3>
+        <p class="title-2 sec" data-i18n="med.p">The agenda, patient files, prescriptions and payments of a practice in one place, shared by the doctor and the assistant.</p>
+        <ul class="feat">
+          <li><span class="title-3" data-i18n="med.1t">Agenda and online booking</span><span class="body-6 sec" data-i18n="med.1d">The assistant runs the day, patients book from a link.</span></li>
+          <li><span class="title-3" data-i18n="med.2t">Patient files and prescriptions</span><span class="body-6 sec" data-i18n="med.2d">History, consultations and printed prescriptions in a few clicks.</span></li>
+          <li><span class="title-3" data-i18n="med.3t">Cash register and receipts</span><span class="body-6 sec" data-i18n="med.3d">Every payment recorded, a receipt for every patient.</span></li>
+          <li><span class="title-3" data-i18n="med.4t">Works offline</span><span class="body-6 sec" data-i18n="med.4d">The practice keeps going without internet and syncs later.</span></li>
+        </ul>
+        <div class="facts-row body-6">
+          <span><i class="ph ph-desktop"></i><span data-i18n="med.x1">Web and Windows app</span></span>
+          <span><i class="ph ph-translate"></i><span data-i18n="strip.3">French, Arabic, English</span></span>
+          <span><i class="ph ph-book-open"></i><span data-i18n="med.x3">Guides for each role</span></span>
+        </div>
+        <div class="ctas"><a class="btn btn-primary button-md" href="#contact" data-product="med" data-i18n="cta.demo.med">Book a Neptus Med demo</a></div>
+      </div>
+      <figure class="win" aria-hidden="true">
+        <div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Dossier patient</span><span class="sync off caption-4">Hors ligne · 3 en attente</span></div>
+        <div class="day">
+          <div class="day-head"><span class="title-3">Khadija Tazi</span><span class="caption-5 mute mono">Dossier 00418</span></div>
+          <div class="appt"><span class="mono body-6 mute">12/11</span><span class="who"><span class="title-4">Consultation</span><small>Tension 12/8, renouvellement traitement</small></span><span class="chip">Payé</span></div>
+          <div class="appt"><span class="mono body-6 mute">03/10</span><span class="who"><span class="title-4">Ordonnance</span><small>2 médicaments, imprimée</small></span><span class="chip">Imprimée</span></div>
+          <div class="appt now"><span class="mono body-6">15/12</span><span class="who"><span class="title-4">Première visite</span><small>En cours de saisie</small></span><span class="chip med">Aujourd'hui</span></div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="product food" role="tabpanel" id="panel-food" data-show="food" hidden>
+      <div class="p-copy">
+        <span class="eyebrow" data-i18n="food.eyebrow">For cafés and restaurants</span>
+        <h3 class="heading-3">Neptus Food</h3>
+        <p class="title-2 sec" data-i18n="food.p">Know what is on your shelves, lose less to waste and send supplier orders on WhatsApp straight from the app.</p>
+        <ul class="feat">
+          <li><span class="title-3" data-i18n="food.1t">Live stock levels</span><span class="body-6 sec" data-i18n="food.1d">Every product, with what was used over the last 7 days.</span></li>
+          <li><span class="title-3" data-i18n="food.2t">Quick inventory count</span><span class="body-6 sec" data-i18n="food.2d">Enter what is really on the shelf, see what is missing.</span></li>
+          <li><span class="title-3" data-i18n="food.3t">Orders on WhatsApp</span><span class="body-6 sec" data-i18n="food.3d">A ready order for each supplier, sent in one tap.</span></li>
+          <li><span class="title-3" data-i18n="food.4t">Fewer losses</span><span class="body-6 sec" data-i18n="food.4d">Spot what goes missing or goes off before it costs you.</span></li>
+        </ul>
+        <div class="facts-row body-6">
+          <span><i class="ph ph-device-mobile"></i><span data-i18n="food.x1">Runs in the phone browser</span></span>
+          <span><i class="ph ph-translate"></i><span data-i18n="food.x2">French</span></span>
+        </div>
+        <div class="ctas"><a class="btn btn-primary button-md" href="#contact" data-product="food" data-i18n="cta.demo.food">Book a Neptus Food demo</a></div>
+      </div>
+      <figure class="win" aria-hidden="true">
+        <div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Inventaire · Café</span><span class="chip warn">2 écarts</span></div>
+        <div class="day">
+          <div class="srow"><span class="title-4">Café en grains</span><span class="mono body-6 mute">attendu 7,5</span><span class="q mono body-6">7,2 kg</span></div>
+          <div class="srow"><span class="title-4">Lait demi écrémé</span><span class="mono body-6 mute">attendu 12</span><span class="q mono body-6" style="color:var(--warn)">9 L</span></div>
+          <div class="srow"><span class="title-4">Croissants surgelés</span><span class="mono body-6 mute">attendu 43</span><span class="q mono body-6">43 pcs</span></div>
+          <div class="srow"><span class="title-4">Thé vert</span><span class="mono body-6 mute">attendu 3,4</span><span class="q mono body-6">3,4 kg</span></div>
+        </div>
+      </figure>
+    </article>
+
+    <div class="reveal" id="glance" style="margin-top:96px">
+      <h3 class="heading-5" style="margin-bottom:24px" data-i18n="glance.h">Products at a glance</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col" data-i18n="glance.c0">Feature</th><th scope="col"><span class="p-dot" style="background:var(--med)"></span>Neptus Med</th><th scope="col"><span class="p-dot" style="background:var(--food)"></span>Neptus Food</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="glance.r1">Made for</th><td data-i18n="glance.m1">Private doctors and their assistants</td><td data-i18n="glance.f1">Cafés and restaurants</td></tr>
+            <tr><th scope="row" data-i18n="glance.r2">Runs on</th><td data-i18n="glance.m2">Web browser and Windows app</td><td data-i18n="glance.f2">Phone and computer browser</td></tr>
+            <tr><th scope="row" data-i18n="glance.r3">Languages</th><td data-i18n="strip.3">French, Arabic, English</td><td data-i18n="food.x2">French</td></tr>
+            <tr><th scope="row" data-i18n="glance.r4">WhatsApp</th><td data-i18n="glance.m4">Patient messages</td><td data-i18n="glance.f4">Supplier orders</td></tr>
+            <tr><th scope="row" data-i18n="glance.r5">Without internet</th><td data-i18n="glance.m5">Keeps working, syncs later</td><td data-i18n="glance.f5">Online, in the browser</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Security -->
+<section id="security" class="dark" aria-labelledby="sec-h">
+  <div class="wrap sec-grid">
+    <div class="sec-head reveal" style="margin-bottom:0">
+      <span class="eyebrow" data-i18n="sec.eyebrow">Security</span>
+      <h2 id="sec-h" class="heading-2" data-i18n="sec.h">Medical data asks for more care, so we built for it from the start</h2>
+      <p class="title-2 sec" data-i18n="sec.p">Neptus Med holds patient records. These protections are in the product today, not on a roadmap.</p>
+    </div>
+    <ul class="spec reveal">
+      <li><i class="ph ph-lock-key"></i><div><span class="title-3" data-i18n="sec.1t">Two step sign in for every account</span><span class="body-6 sec" data-i18n="sec.1d">The owner picks their own password at first sign in, then sets up a second step. Even our team cannot get into the account afterwards.</span></div></li>
+      <li><i class="ph ph-hard-drives"></i><div><span class="title-3" data-i18n="sec.2t">Encrypted copy on each computer</span><span class="body-6 sec" data-i18n="sec.2d">The offline copy is sealed with AES 256, its key kept by Windows. A removed device erases it.</span></div></li>
+      <li><i class="ph ph-clock-counter-clockwise"></i><div><span class="title-3" data-i18n="sec.3t">Audit log of every change</span><span class="body-6 sec" data-i18n="sec.3d">Who changed what and when, from the creation of the practice onward.</span></div></li>
+      <li><i class="ph ph-floppy-disk"></i><div><span class="title-3" data-i18n="sec.4t">Daily backups the owner controls</span><span class="body-6 sec" data-i18n="sec.4d">Password protected files to a folder or USB drive, kept for 7 to 90 days, with a restore wizard.</span></div></li>
+      <li><i class="ph ph-eye-slash"></i><div><span class="title-3" data-i18n="sec.5t">No patient data in our statistics</span><span class="body-6 sec" data-i18n="sec.5d">Usage numbers hold actions and counts only. Never a name, phone number, diagnosis or medicine.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Tagline reveal -->
+<section class="tagline" aria-label="Neptus">
+  <div class="wrap"><p class="heading-2" id="tagline"></p></div>
+</section>
+
+<!-- How we work -->
+<section class="white" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="how.eyebrow">How we work</span>
+      <h2 id="how-h" class="heading-2" data-i18n="how.h">We learn your trade before we build for it</h2>
+    </div>
+    <ol class="steps reveal">
+      <li class="step"><span class="step-n mono body-6">01</span><h3 class="heading-6" data-i18n="how.1t">We sit with your team</h3><p class="body-3 sec" data-i18n="how.1d">At the reception desk, behind the counter, in the stock room. We write down what slows people down.</p></li>
+      <li class="step"><span class="step-n mono body-6">02</span><h3 class="heading-6" data-i18n="how.2t">We build in short steps</h3><p class="body-3 sec" data-i18n="how.2d">You see working screens early and often, and we test each feature with real users before it ships.</p></li>
+      <li class="step"><span class="step-n mono body-6">03</span><h3 class="heading-6" data-i18n="how.3t">We stay beside you</h3><p class="body-3 sec" data-i18n="how.3d">Guides and videos for each role, support in French and Arabic, and updates shaped by your feedback.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Principles -->
+<section aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="pr.eyebrow">Principles</span>
+      <h2 id="pr-h" class="heading-2" data-i18n="pr.h">Four rules every Neptus product follows</h2>
+    </div>
+    <ul class="rules reveal">
+      <li><i class="ph ph-shield-check"></i><div><h3 class="heading-6" data-i18n="pr.1t">Your data stays yours</h3><p class="body-3 sec" data-i18n="pr.1d">You can export everything at any time. We only see what we need to keep the service running.</p></div></li>
+      <li><i class="ph ph-wifi-slash"></i><div><h3 class="heading-6" data-i18n="pr.2t">Built for real connections</h3><p class="body-3 sec" data-i18n="pr.2d">Connections drop. Where it matters most, our apps keep working and catch up on their own.</p></div></li>
+      <li><i class="ph ph-translate"></i><div><h3 class="heading-6" data-i18n="pr.3t">Your language, your formats</h3><p class="body-3 sec" data-i18n="pr.3d">French and Arabic, with Moroccan dates, dirhams and phone numbers.</p></div></li>
+      <li><i class="ph ph-hand-pointing"></i><div><h3 class="heading-6" data-i18n="pr.4t">Clear on day one</h3><p class="body-3 sec" data-i18n="pr.4d">If your team needs a manual to start, we are not done. Each screen does one job well.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Company -->
+<section id="company" class="white" aria-labelledby="co-h">
+  <div class="wrap company">
+    <div class="company-copy reveal">
+      <span class="eyebrow" data-i18n="co.eyebrow">Company</span>
+      <h2 id="co-h" class="heading-2" data-i18n="co.h">A Moroccan software company that thinks before it builds</h2>
+      <p class="title-2 sec" data-i18n="co.p1">Neptus builds subscription software that replaces the scattered, outdated tools small businesses still rely on. We start with the trades we know best and add one at a time.</p>
+      <p class="body-3 sec" data-i18n="co.p2">The name comes from Neptune: deep, calm, and with far more going on beneath the surface than it shows. We want our software to work the same way. The hard thinking stays inside, and what reaches your screen is clear.</p>
+      <dl class="figs">
+        <div class="fig"><dt class="body-6 mute" data-i18n="co.f1">Products</dt><dd class="n mono">2</dd></div>
+        <div class="fig"><dt class="body-6 mute" data-i18n="co.f2">Languages</dt><dd class="n mono">3</dd></div>
+        <div class="fig"><dt class="body-6 mute" data-i18n="co.f3">Headquarters</dt><dd class="n" data-i18n="co.city">Rabat</dd></div>
+        <div class="fig"><dt class="body-6 mute" data-i18n="co.f4">Founded</dt><dd class="n mono">2026</dd></div>
+      </dl>
+      <div class="team">
+        <div class="person"><span class="avatar" aria-hidden="true">HM</span><div><div class="title-4">Hiba Mebrouk</div><div class="body-6 mute" data-i18n="co.ceo">CEO and cofounder</div></div></div>
+        <div class="person"><span class="avatar alt" aria-hidden="true">HM</span><div><div class="title-4">Hamza Mebrouk</div><div class="body-6 mute" data-i18n="co.cto">CTO and cofounder</div></div></div>
+      </div>
+    </div>
+    <figure class="planet-card reveal">
+      <img src="assets/planet.png" alt="Neptus logo" width="960" height="960" loading="lazy">
+      <figcaption class="body-6" data-i18n="co.caption">Deep thinking. Clear software.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div class="sec-head reveal" style="margin-bottom:0">
+      <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+      <h2 id="faq-h" class="heading-2" data-i18n="faq.h">Questions we hear often</h2>
+      <p class="body-3 sec"><span data-i18n="faq.p">Something else on your mind?</span> <a href="#contact" style="color:var(--accent)" data-i18n="faq.ask">Ask us directly</a></p>
+    </div>
+    <dl class="faq reveal" id="faq-list"></dl>
+  </div>
+</section>
+
+<!-- Closing band -->
+<section class="cta-band" aria-labelledby="band-h">
+  <div class="wrap inner">
+    <div style="display:grid;gap:12px">
+      <h2 id="band-h" class="heading-3" data-i18n="band.h">See Neptus running in your business</h2>
+      <p class="title-2" data-i18n="band.p">A short call, then a free demo of the product that fits your trade.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-light button-md" href="#contact" data-i18n="cta.demo">Book a demo</a>
+      <a class="btn btn-ghost-light button-md" href="#products" data-i18n="cta.explore">Explore products</a>
+    </div>
+  </div>
+</section>
+
+<!-- Demo request -->
+<section id="contact" aria-labelledby="ct-h">
+  <div class="wrap contact">
+    <div class="contact-copy reveal">
+      <span class="eyebrow" data-i18n="cta.demo">Book a demo</span>
+      <h2 class="heading-2" id="ct-h" data-i18n="ct.h">See Neptus with your own way of working</h2>
+      <p class="title-2 sec" data-i18n="ct.p">Fill in the form and we will email you to set a time. The demo uses examples from your trade, and there is no commitment.</p>
+      <div class="next">
+        <h3 class="title-3" data-i18n="next.h">What happens next</h3>
+        <ol class="body-6">
+          <li><span data-i18n="next.1">We reply by email to agree on a time</span></li>
+          <li><span data-i18n="next.2">A short video or phone call where we show the product with examples from your trade</span></li>
+          <li><span data-i18n="next.3">You decide in your own time. No commitment and no payment details asked</span></li>
+        </ol>
+      </div>
+      <ul class="c-list body-6">
+        <li><i class="ph ph-map-pin"></i><span data-i18n="ct.loc">Rabat, Morocco</span></li>
+        <li><i class="ph ph-envelope-simple"></i><span class="todo ltr" id="mail-text">{{contact email}}</span></li>
+        <li><i class="ph ph-linkedin-logo"></i><a href="https://www.linkedin.com/company/neptus0" data-i18n="ct.li">Neptus on LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <div class="form-card reveal">
+      <form id="form" novalidate>
+        <fieldset>
+          <legend class="lbl" data-i18n="f.product">Which product interests you</legend>
+          <div class="pick">
+            <label><input type="radio" name="product" value="med" checked><span class="tile med"><i class="ph ph-stethoscope"></i></span><b>Neptus Med</b><small data-i18n="f.o1">Medical practice</small></label>
+            <label><input type="radio" name="product" value="food"><span class="tile food"><i class="ph ph-coffee"></i></span><b>Neptus Food</b><small data-i18n="f.o2">Café or restaurant</small></label>
+            <label><input type="radio" name="product" value="unsure"><span class="tile ask"><i class="ph ph-question"></i></span><b data-i18n="f.unsure">Not sure yet</b><small data-i18n="f.unsure.s">Help me choose</small></label>
+          </div>
+        </fieldset>
+        <div class="grid2">
+          <div class="field"><label class="lbl" for="f-name" data-i18n="f.name">Your name</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
+          <div class="field"><label class="lbl" for="f-company" data-i18n="f.company">Business name</label><input id="f-company" name="company" autocomplete="organization" required><span class="err" id="e-company"></span></div>
+          <div class="field"><label class="lbl" for="f-email" data-i18n="f.email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err" id="e-email"></span></div>
+          <div class="field"><label class="lbl" for="f-phone"><span data-i18n="f.phone">Phone</span> <small data-i18n="f.optional">(optional)</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err" id="e-phone"></span></div>
+          <div class="field"><label class="lbl" for="f-city" data-i18n="f.city">City</label><input id="f-city" name="city" autocomplete="address-level2"><span class="err" id="e-city"></span></div>
+          <div class="field"><label class="lbl" for="f-size" data-i18n="f.size">Team size</label>
+            <select id="f-size" name="size">
+              <option value="" data-i18n="f.choose">Choose one</option>
+              <option value="1" data-i18n="f.size.1">1 person</option>
+              <option value="2-5" data-i18n="f.size.2">2 to 5 people</option>
+              <option value="6-15" data-i18n="f.size.3">6 to 15 people</option>
+              <option value="15+" data-i18n="f.size.4">More than 15</option>
+            </select><span class="err" id="e-size"></span></div>
+        </div>
+        <fieldset>
+          <legend class="lbl" data-i18n="f.when">Best time for the call</legend>
+          <div class="chips">
+            <label><input type="radio" name="when" value="am" checked><span data-i18n="f.when.1">Weekday morning</span></label>
+            <label><input type="radio" name="when" value="pm"><span data-i18n="f.when.2">Weekday afternoon</span></label>
+            <label><input type="radio" name="when" value="sat"><span data-i18n="f.when.3">Saturday morning</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label class="lbl" for="f-msg"><span data-i18n="f.msg">What slows your team down today</span> <small data-i18n="f.optional">(optional)</small></label><textarea id="f-msg" name="msg"></textarea></div>
+        <div class="form-foot">
+          <p class="caption-5 mute"><span data-i18n="f.privacy">We only use these details to organise your demo.</span> <a href="privacy.html" data-i18n="foot.privacy">Privacy policy</a></p>
+          <button class="btn btn-primary button-md" type="submit" id="submit"><span data-i18n="f.submit">Request my demo</span><i class="ph ph-arrow-right flip-x"></i></button>
+        </div>
+        <p class="send-err body-6" id="send-err" role="alert" hidden></p>
+      </form>
+
+      <!-- shown when a form endpoint is set and the request was received -->
+      <div class="panel-done" id="done-sent" role="status" hidden>
+        <span class="done-icon"><i class="ph ph-check"></i></span>
+        <h3 class="heading-5" data-i18n="sent.h">Request received</h3>
+        <p class="body-3 sec"><span data-i18n="sent.p1">Thank you. We will write to</span> <b class="ltr" id="sent-email"></b> <span data-i18n="sent.p2">to set a time for your demo.</span></p>
+        <div class="ctas"><button class="btn btn-secondary btn-sm button-sm" type="button" data-again data-i18n="done.new">Send another request</button></div>
+      </div>
+
+      <!-- shown when the request goes through the visitor's email app -->
+      <div class="panel-done" id="done-mail" role="status" hidden>
+        <span class="done-icon mail"><i class="ph ph-envelope-simple"></i></span>
+        <h3 class="heading-5" data-i18n="mail.h">Last step: send it from your email</h3>
+        <p class="body-6 sec"><span data-i18n="mail.p">Your request is ready. Open it in your email app and press send, or copy it and send it to</span> <span class="todo ltr" id="mail-to">{{contact email}}</span></p>
+        <pre id="msg-out" dir="auto"></pre>
+        <div class="ctas">
+          <a class="btn btn-primary button-sm" id="mailto" href="#"><i class="ph ph-paper-plane-tilt flip-x"></i><span data-i18n="mail.open">Open in my email app</span></a>
+          <button class="btn btn-secondary button-sm" type="button" id="copy"><i class="ph ph-copy"></i><span id="copy-label" data-i18n="done.copy">Copy request</span></button>
+          <button class="btn btn-secondary button-sm" type="button" data-again data-i18n="done.edit">Edit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="display:grid;gap:16px;align-content:start">
+        <a class="brand" href="#top" style="color:#fff"><img src="assets/favicon.png" alt="" width="28" height="28">Neptus</a>
+        <p class="body-6" style="max-width:320px;color:#A3A9B8" data-i18n="foot.tag">Business software built for how Morocco works. Made in Rabat.</p>
+        <div class="foot-lang" role="group" data-i18n-aria="lang.label" aria-label="Language">
+          <button type="button" data-l="en" lang="en"><i class="ph ph-globe"></i>English</button><button type="button" data-l="fr" lang="fr">Français</button><button type="button" data-l="ar" lang="ar">العربية</button>
+        </div>
+      </div>
+      <div><h3 data-i18n="nav.products">Products</h3><ul><li><a href="#products" data-product="med">Neptus Med</a></li><li><a href="#products" data-product="food">Neptus Food</a></li><li><a href="#glance" data-i18n="menu.compare">Compare products</a></li></ul></div>
+      <div><h3 data-i18n="nav.company">Company</h3><ul><li><a href="#company" data-i18n="foot.about">About us</a></li><li><a href="#security" data-i18n="nav.security">Security</a></li><li><a href="#contact" data-i18n="cta.demo">Book a demo</a></li><li><a href="https://www.linkedin.com/company/neptus0">LinkedIn</a></li></ul></div>
+      <div><h3 data-i18n="foot.legal">Legal</h3><ul><li><a href="privacy.html" data-i18n="foot.privacy">Privacy policy</a></li><li><a href="terms.html" data-i18n="foot.terms">Terms of use</a></li></ul></div>
+    </div>
+    <div class="foot-base caption-5"><span data-i18n="foot.rights">© 2026 Neptus. All rights reserved</span><span data-i18n="ct.loc">Rabat, Morocco</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  // Fill these in before going live.
+  // email: the address that receives demo requests, for example contact@yourdomain.ma
+  // formEndpoint: optional URL that accepts a JSON POST (your own API, Formspree, Web3Forms...).
+  //   When set, requests are sent directly. When empty, the visitor sends them from their email app.
+  const CONFIG = { email: '', formEndpoint: '' };
+
+  const LANGS = ['en', 'fr', 'ar'];
+  const NAMES = { en: ['English', 'EN'], fr: ['Français', 'FR'], ar: ['العربية', 'ع'] };
+
+  // key: [English, French, Arabic]
+  const I18N = {
+    'skip':['Skip to content','Aller au contenu','الانتقال إلى المحتوى'],
+    'lang.label':['Language','Langue','اللغة'],
+    'nav.products':['Products','Produits','المنتجات'],
+    'nav.security':['Security','Sécurité','الأمان'],
+    'nav.company':['Company','Entreprise','الشركة'],
+    'nav.faq':['FAQ','FAQ','الأسئلة الشائعة'],
+    'menu.med.d':['Practice management for private doctors','Gestion de cabinet pour médecins privés','تسيير العيادات للأطباء الخواص'],
+    'menu.food.d':['Stock and supplier orders for cafés and restaurants','Stock et commandes fournisseurs pour cafés et restaurants','المخزون وطلبيات المورّدين للمقاهي والمطاعم'],
+    'menu.compare':['Compare products','Comparer les produits','قارن بين المنتجات'],
+    'cta.demo':['Book a demo','Demander une démo','اطلب عرضًا تجريبيًا'],
+    'cta.demo.med':['Book a Neptus Med demo','Demander une démo de Neptus Med','اطلب عرضًا تجريبيًا لـ Neptus Med'],
+    'cta.demo.food':['Book a Neptus Food demo','Demander une démo de Neptus Food','اطلب عرضًا تجريبيًا لـ Neptus Food'],
+    'cta.explore':['Explore products','Voir les produits','اكتشف المنتجات'],
+    'news.tag':['New','Nouveau','جديد'],
+    'news.text':['Neptus Med for Windows, with offline mode','Neptus Med sur Windows, avec le mode hors ligne','Neptus Med على ويندوز، مع العمل دون اتصال'],
+    'hero.h1':['Business software built for how Morocco works','Des logiciels de gestion pensés pour le Maroc','برامج تسيير مصممة لطريقة العمل في المغرب'],
+    'hero.sub':['Neptus makes subscription software for medical practices, cafés and restaurants. In French and Arabic, connected to WhatsApp, and in Neptus Med, still working when the internet is not.','Neptus conçoit des logiciels par abonnement pour les cabinets médicaux, les cafés et les restaurants. En français et en arabe, reliés à WhatsApp, et pour Neptus Med, toujours disponibles quand internet ne l’est pas.','تطوّر Neptus برامج بالاشتراك للعيادات الطبية والمقاهي والمطاعم. بالعربية والفرنسية، مرتبطة بواتساب، ومع Neptus Med تستمر في العمل حتى عند انقطاع الإنترنت.'],
+    'tab.med.s':['For doctors','Pour les médecins','للأطباء'],
+    'tab.food.s':['For cafés and restaurants','Pour cafés et restaurants','للمقاهي والمطاعم'],
+    'hero.med.cap':['Agenda, patient files and prescriptions for private practices','Agenda, dossiers patients et ordonnances pour les cabinets privés','الأجندة وملفات المرضى والوصفات للعيادات الخاصة'],
+    'hero.food.cap':['Stock levels and WhatsApp supplier orders for cafés and restaurants','Niveaux de stock et commandes fournisseurs sur WhatsApp pour cafés et restaurants','مستويات المخزون وطلبيات المورّدين عبر واتساب للمقاهي والمطاعم'],
+    'hero.note':['Product screens show sample data','Les écrans montrent des données d’exemple','الشاشات تعرض بيانات تجريبية'],
+    'strip.label':['One platform, made for Morocco','Une plateforme pensée pour le Maroc','منصة واحدة مصممة للمغرب'],
+    'strip.1':['Web and Windows','Web et Windows','الويب وويندوز'],
+    'strip.2':['WhatsApp built in','WhatsApp intégré','واتساب مدمج'],
+    'strip.3':['French, Arabic, English','Français, arabe, anglais','الفرنسية والعربية والإنجليزية'],
+    'strip.4':['Works offline','Fonctionne hors ligne','يعمل دون اتصال'],
+    'strip.5':['Encrypted backups','Sauvegardes chiffrées','نسخ احتياطية مشفرة'],
+    'why.eyebrow':['Why Neptus','Pourquoi Neptus','لماذا Neptus'],
+    'why.h':['One app instead of a notebook, a spreadsheet and five WhatsApp groups','Une seule application au lieu d’un carnet, d’un tableur et de cinq groupes WhatsApp','تطبيق واحد بدل دفتر وجدول بيانات وخمس مجموعات واتساب'],
+    'why.p':['Small businesses in Morocco run on tools that never share what they know. So the same facts get copied again and again, and nobody sees the full picture.','Les petites entreprises au Maroc travaillent avec des outils qui ne partagent rien entre eux. Les mêmes informations sont recopiées sans cesse, et personne n’a la vue d’ensemble.','تعمل المقاولات الصغيرة في المغرب بأدوات لا تتبادل المعلومات فيما بينها. فتُنسخ المعطيات نفسها مرارًا، ولا أحد يرى الصورة كاملة.'],
+    'why.today':['Today','Aujourd’hui','اليوم'],
+    'why.t1':['Appointments in a paper agenda, stock counted on a sheet by the fridge','Des rendez vous dans un agenda papier, un stock compté sur une feuille près du frigo','مواعيد في أجندة ورقية، ومخزون يُعدّ على ورقة بجانب الثلاجة'],
+    'why.t2':['Orders and reminders lost in personal WhatsApp chats','Des commandes et des rappels perdus dans des discussions WhatsApp personnelles','طلبيات وتذكيرات تضيع في محادثات واتساب شخصية'],
+    'why.t3':['Imported software made for another country and another language','Des logiciels importés, faits pour un autre pays et une autre langue','برامج مستوردة صُممت لبلد آخر ولغة أخرى'],
+    'why.t4':['Problems found at the end of the month, not when they start','Des problèmes découverts en fin de mois, pas quand ils commencent','مشاكل تُكتشف في آخر الشهر، لا عند بدايتها'],
+    'why.with':['With Neptus','Avec Neptus','مع Neptus'],
+    'why.w1':['One app for the whole team, on the computer and the phone','Une seule application pour toute l’équipe, sur ordinateur et sur téléphone','تطبيق واحد للفريق كله، على الحاسوب والهاتف'],
+    'why.w2':['WhatsApp built in, where your clients and suppliers already are','WhatsApp intégré, là où sont déjà vos clients et vos fournisseurs','واتساب مدمج، حيث يوجد زبناؤك ومورّدوك أصلًا'],
+    'why.w3':['Made in Morocco, in French and Arabic, with local formats','Conçu au Maroc, en français et en arabe, avec les formats locaux','صُنع في المغرب، بالعربية والفرنسية، وبالصيغ المحلية'],
+    'why.w4':['Clear numbers every morning, so you act before problems grow','Des chiffres clairs chaque matin, pour agir avant que les problèmes grandissent','أرقام واضحة كل صباح، لتتصرف قبل أن تكبر المشاكل'],
+    'prod.eyebrow':['Products','Produits','المنتجات'],
+    'prod.h':['Each product is built for one trade','Chaque produit est conçu pour un métier','كل منتج مصمم لمهنة واحدة'],
+    'prod.p':['We go deep on one kind of business at a time, so every screen matches how that team already works.','Nous approfondissons un type d’activité à la fois, pour que chaque écran corresponde à la façon dont l’équipe travaille déjà.','نتعمق في نوع واحد من الأنشطة في كل مرة، حتى تطابق كل شاشة طريقة عمل الفريق.'],
+    'med.eyebrow':['For private medical practices','Pour les cabinets médicaux privés','للعيادات الطبية الخاصة'],
+    'med.p':['The agenda, patient files, prescriptions and payments of a practice in one place, shared by the doctor and the assistant.','L’agenda, les dossiers patients, les ordonnances et les paiements du cabinet au même endroit, partagés entre le médecin et l’assistante.','الأجندة وملفات المرضى والوصفات والمدفوعات في مكان واحد، يتشاركها الطبيب والمساعدة.'],
+    'med.1t':['Agenda and online booking','Agenda et prise de rendez vous en ligne','الأجندة والحجز عبر الإنترنت'],
+    'med.1d':['The assistant runs the day, patients book from a link.','L’assistante organise la journée, les patients réservent depuis un lien.','المساعدة تنظم اليوم، والمرضى يحجزون من رابط.'],
+    'med.2t':['Patient files and prescriptions','Dossiers patients et ordonnances','ملفات المرضى والوصفات'],
+    'med.2d':['History, consultations and printed prescriptions in a few clicks.','Historique, consultations et ordonnances imprimées en quelques clics.','السجل والاستشارات والوصفات المطبوعة في بضع نقرات.'],
+    'med.3t':['Cash register and receipts','Caisse et reçus','الصندوق والإيصالات'],
+    'med.3d':['Every payment recorded, a receipt for every patient.','Chaque paiement enregistré, un reçu pour chaque patient.','كل دفعة مسجلة، وإيصال لكل مريض.'],
+    'med.4t':['Works offline','Fonctionne hors ligne','يعمل دون اتصال'],
+    'med.4d':['The practice keeps going without internet and syncs later.','Le cabinet continue sans internet et se synchronise ensuite.','تستمر العيادة دون إنترنت وتتم المزامنة لاحقًا.'],
+    'med.x1':['Web and Windows app','Application web et Windows','تطبيق ويب وويندوز'],
+    'med.x3':['Guides for each role','Guides pour chaque rôle','أدلة لكل دور'],
+    'food.eyebrow':['For cafés and restaurants','Pour les cafés et restaurants','للمقاهي والمطاعم'],
+    'food.p':['Know what is on your shelves, lose less to waste and send supplier orders on WhatsApp straight from the app.','Sachez ce qu’il y a sur vos étagères, réduisez les pertes et envoyez vos commandes fournisseurs sur WhatsApp, directement depuis l’application.','اعرف ما يوجد على رفوفك، وقلّل الهدر، وأرسل طلبيات المورّدين عبر واتساب مباشرة من التطبيق.'],
+    'food.1t':['Live stock levels','Stock en temps réel','المخزون لحظة بلحظة'],
+    'food.1d':['Every product, with what was used over the last 7 days.','Chaque produit, avec la consommation des 7 derniers jours.','كل منتج، مع ما استُهلك خلال آخر 7 أيام.'],
+    'food.2t':['Quick inventory count','Inventaire rapide','جرد سريع'],
+    'food.2d':['Enter what is really on the shelf, see what is missing.','Saisissez ce qui est vraiment en rayon, voyez ce qui manque.','أدخل ما يوجد فعلًا على الرف، وشاهد ما ينقص.'],
+    'food.3t':['Orders on WhatsApp','Commandes sur WhatsApp','الطلبيات عبر واتساب'],
+    'food.3d':['A ready order for each supplier, sent in one tap.','Une commande prête pour chaque fournisseur, envoyée en un geste.','طلبية جاهزة لكل مورّد، تُرسل بلمسة واحدة.'],
+    'food.4t':['Fewer losses','Moins de pertes','خسائر أقل'],
+    'food.4d':['Spot what goes missing or goes off before it costs you.','Repérez ce qui disparaît ou se périme avant que cela coûte.','اكتشف ما يختفي أو يفسد قبل أن يكلفك.'],
+    'food.x1':['Runs in the phone browser','Fonctionne dans le navigateur du téléphone','يعمل في متصفح الهاتف'],
+    'food.x2':['French','Français','الفرنسية'],
+    'glance.h':['Products at a glance','Les produits en un coup d’œil','المنتجات في لمحة'],
+    'glance.c0':['Feature','Caractéristique','الميزة'],
+    'glance.r1':['Made for','Pour qui','لمن'],
+    'glance.m1':['Private doctors and their assistants','Médecins privés et leurs assistantes','الأطباء الخواص ومساعداتهم'],
+    'glance.f1':['Cafés and restaurants','Cafés et restaurants','المقاهي والمطاعم'],
+    'glance.r2':['Runs on','Fonctionne sur','يعمل على'],
+    'glance.m2':['Web browser and Windows app','Navigateur web et application Windows','متصفح الويب وتطبيق ويندوز'],
+    'glance.f2':['Phone and computer browser','Navigateur du téléphone et de l’ordinateur','متصفح الهاتف والحاسوب'],
+    'glance.r3':['Languages','Langues','اللغات'],
+    'glance.r4':['WhatsApp','WhatsApp','واتساب'],
+    'glance.m4':['Patient messages','Messages aux patients','رسائل للمرضى'],
+    'glance.f4':['Supplier orders','Commandes fournisseurs','طلبيات المورّدين'],
+    'glance.r5':['Without internet','Sans internet','دون إنترنت'],
+    'glance.m5':['Keeps working, syncs later','Continue de fonctionner, synchronise ensuite','يستمر في العمل ويزامن لاحقًا'],
+    'glance.f5':['Online, in the browser','En ligne, dans le navigateur','عبر الإنترنت، في المتصفح'],
+    'sec.eyebrow':['Security','Sécurité','الأمان'],
+    'sec.h':['Medical data asks for more care, so we built for it from the start','Les données médicales demandent plus de soin, nous l’avons prévu dès le départ','البيانات الطبية تتطلب عناية أكبر، لذلك بنينا لها منذ البداية'],
+    'sec.p':['Neptus Med holds patient records. These protections are in the product today, not on a roadmap.','Neptus Med contient des dossiers patients. Ces protections sont déjà dans le produit, pas sur une feuille de route.','يحتوي Neptus Med على ملفات المرضى. هذه الحمايات موجودة في المنتج اليوم، وليست مجرد خطة.'],
+    'sec.1t':['Two step sign in for every account','Double authentification pour chaque compte','تحقق بخطوتين لكل حساب'],
+    'sec.1d':['The owner picks their own password at first sign in, then sets up a second step. Even our team cannot get into the account afterwards.','Le titulaire choisit son propre mot de passe à la première connexion, puis active une deuxième étape. Même notre équipe ne peut plus accéder au compte ensuite.','يختار صاحب العيادة كلمة مروره عند أول دخول، ثم يفعّل خطوة ثانية. بعد ذلك لا يستطيع حتى فريقنا الدخول إلى الحساب.'],
+    'sec.2t':['Encrypted copy on each computer','Copie chiffrée sur chaque ordinateur','نسخة مشفرة على كل حاسوب'],
+    'sec.2d':['The offline copy is sealed with AES 256, its key kept by Windows. A removed device erases it.','La copie hors ligne est scellée en AES 256, sa clé gardée par Windows. Un appareil retiré l’efface.','النسخة المحلية مشفرة بمعيار AES 256، ومفتاحها يحفظه ويندوز. وتُمحى عند إزالة الجهاز.'],
+    'sec.3t':['Audit log of every change','Journal de chaque modification','سجل لكل تعديل'],
+    'sec.3d':['Who changed what and when, from the creation of the practice onward.','Qui a modifié quoi et quand, depuis la création du cabinet.','من غيّر ماذا ومتى، منذ إنشاء العيادة.'],
+    'sec.4t':['Daily backups the owner controls','Sauvegardes quotidiennes maîtrisées par le titulaire','نسخ احتياطية يومية يتحكم فيها صاحب العيادة'],
+    'sec.4d':['Password protected files to a folder or USB drive, kept for 7 to 90 days, with a restore wizard.','Des fichiers protégés par mot de passe vers un dossier ou une clé USB, gardés de 7 à 90 jours, avec un assistant de restauration.','ملفات محمية بكلمة مرور في مجلد أو قرص USB، تُحفظ من 7 إلى 90 يومًا، مع مساعد للاسترجاع.'],
+    'sec.5t':['No patient data in our statistics','Aucune donnée patient dans nos statistiques','لا بيانات مرضى في إحصاءاتنا'],
+    'sec.5d':['Usage numbers hold actions and counts only. Never a name, phone number, diagnosis or medicine.','Les statistiques d’usage contiennent seulement des actions et des nombres. Jamais un nom, un numéro, un diagnostic ou un médicament.','إحصاءات الاستخدام تضم الأفعال والأعداد فقط. لا اسم ولا رقم هاتف ولا تشخيص ولا دواء.'],
+    'tag.1':['Deep thinking before the first line of code.','Réfléchir en profondeur avant la première ligne de code.','تفكير عميق قبل أول سطر من الشيفرة.'],
+    'tag.2':['Clear software long after the last one.','Un logiciel clair bien après la dernière.','وبرنامج واضح بعد آخر سطر بزمن طويل.'],
+    'how.eyebrow':['How we work','Notre méthode','طريقة عملنا'],
+    'how.h':['We learn your trade before we build for it','Nous apprenons votre métier avant de construire pour lui','نتعلم مهنتك قبل أن نبني لها'],
+    'how.1t':['We sit with your team','Nous passons du temps avec votre équipe','نجلس مع فريقك'],
+    'how.1d':['At the reception desk, behind the counter, in the stock room. We write down what slows people down.','À l’accueil, derrière le comptoir, dans la réserve. Nous notons ce qui ralentit chacun.','في الاستقبال، وخلف الكونتوار، وفي المخزن. ونسجل ما يبطئ العمل.'],
+    'how.2t':['We build in short steps','Nous avançons par petites étapes','نبني على خطوات قصيرة'],
+    'how.2d':['You see working screens early and often, and we test each feature with real users before it ships.','Vous voyez des écrans qui fonctionnent tôt et souvent, et chaque fonction est testée avec de vrais utilisateurs avant sa sortie.','ترى شاشات تعمل مبكرًا وباستمرار، ونختبر كل ميزة مع مستخدمين حقيقيين قبل إطلاقها.'],
+    'how.3t':['We stay beside you','Nous restons à vos côtés','نبقى إلى جانبك'],
+    'how.3d':['Guides and videos for each role, support in French and Arabic, and updates shaped by your feedback.','Des guides et des vidéos pour chaque rôle, un support en français et en arabe, et des mises à jour guidées par vos retours.','أدلة وفيديوهات لكل دور، ودعم بالعربية والفرنسية، وتحديثات تتبع ملاحظاتك.'],
+    'pr.eyebrow':['Principles','Principes','مبادئنا'],
+    'pr.h':['Four rules every Neptus product follows','Quatre règles que suit chaque produit Neptus','أربع قواعد يتبعها كل منتج من Neptus'],
+    'pr.1t':['Your data stays yours','Vos données restent à vous','بياناتك تبقى ملكك'],
+    'pr.1d':['You can export everything at any time. We only see what we need to keep the service running.','Vous pouvez tout exporter à tout moment. Nous ne voyons que ce qui est nécessaire au bon fonctionnement du service.','يمكنك تصدير كل شيء في أي وقت. ولا نرى إلا ما نحتاجه لتشغيل الخدمة.'],
+    'pr.2t':['Built for real connections','Pensé pour les vraies connexions','مصمم للاتصال الحقيقي'],
+    'pr.2d':['Connections drop. Where it matters most, our apps keep working and catch up on their own.','Les connexions coupent. Là où c’est le plus important, nos applications continuent et se rattrapent seules.','الاتصال ينقطع. وحيث يهم الأمر أكثر، تستمر تطبيقاتنا في العمل وتلحق تلقائيًا.'],
+    'pr.3t':['Your language, your formats','Votre langue, vos formats','لغتك وصيغك'],
+    'pr.3d':['French and Arabic, with Moroccan dates, dirhams and phone numbers.','Français et arabe, avec les dates, les dirhams et les numéros marocains.','العربية والفرنسية، مع التواريخ والدرهم وأرقام الهاتف المغربية.'],
+    'pr.4t':['Clear on day one','Clair dès le premier jour','واضح من اليوم الأول'],
+    'pr.4d':['If your team needs a manual to start, we are not done. Each screen does one job well.','Si votre équipe a besoin d’un manuel pour commencer, notre travail n’est pas fini. Chaque écran fait bien une seule chose.','إذا احتاج فريقك إلى دليل كي يبدأ، فعملنا لم ينته بعد. كل شاشة تؤدي مهمة واحدة بإتقان.'],
+    'co.eyebrow':['Company','Entreprise','الشركة'],
+    'co.h':['A Moroccan software company that thinks before it builds','Une entreprise marocaine de logiciels qui réfléchit avant de construire','شركة برمجيات مغربية تفكر قبل أن تبني'],
+    'co.p1':['Neptus builds subscription software that replaces the scattered, outdated tools small businesses still rely on. We start with the trades we know best and add one at a time.','Neptus conçoit des logiciels par abonnement qui remplacent les outils dispersés et dépassés dont dépendent encore les petites entreprises. Nous commençons par les métiers que nous connaissons le mieux et en ajoutons un à la fois.','تطوّر Neptus برامج بالاشتراك تحل محل الأدوات المتفرقة والقديمة التي لا تزال المقاولات الصغيرة تعتمد عليها. نبدأ بالمهن التي نعرفها جيدًا ونضيف مهنة في كل مرة.'],
+    'co.p2':['The name comes from Neptune: deep, calm, and with far more going on beneath the surface than it shows. We want our software to work the same way. The hard thinking stays inside, and what reaches your screen is clear.','Le nom vient de Neptune : profonde, calme, avec bien plus sous la surface qu’il n’y paraît. Nous voulons que nos logiciels fonctionnent de la même façon. La réflexion difficile reste à l’intérieur, et ce qui arrive à l’écran est clair.','الاسم مستوحى من كوكب نبتون: عميق وهادئ، وتحت سطحه أكثر بكثير مما يظهر. ونريد لبرامجنا أن تعمل بالطريقة نفسها: التفكير الصعب يبقى في الداخل، وما يصل إلى شاشتك واضح.'],
+    'co.f1':['Products','Produits','منتجات'],
+    'co.f2':['Languages','Langues','لغات'],
+    'co.f3':['Headquarters','Siège','المقر'],
+    'co.f4':['Founded','Fondée en','سنة التأسيس'],
+    'co.city':['Rabat','Rabat','الرباط'],
+    'co.ceo':['CEO and cofounder','CEO, membre de l’équipe fondatrice','CEO، من الفريق المؤسس'],
+    'co.cto':['CTO and cofounder','CTO, membre de l’équipe fondatrice','CTO، من الفريق المؤسس'],
+    'co.caption':['Deep thinking. Clear software.','Réflexion profonde. Logiciel clair.','تفكير عميق. برمجيات واضحة.'],
+    'faq.eyebrow':['FAQ','FAQ','الأسئلة الشائعة'],
+    'faq.h':['Questions we hear often','Les questions qu’on nous pose souvent','أسئلة نسمعها كثيرًا'],
+    'faq.p':['Something else on your mind?','Une autre question ?','لديك سؤال آخر؟'],
+    'faq.ask':['Ask us directly','Posez la nous directement','اسألنا مباشرة'],
+    'band.h':['See Neptus running in your business','Voyez Neptus fonctionner dans votre entreprise','شاهد Neptus يعمل في نشاطك'],
+    'band.p':['A short call, then a free demo of the product that fits your trade.','Un court appel, puis une démo gratuite du produit adapté à votre métier.','مكالمة قصيرة، ثم عرض تجريبي مجاني للمنتج المناسب لمهنتك.'],
+    'ct.h':['See Neptus with your own way of working','Découvrez Neptus avec votre façon de travailler','اكتشف Neptus بطريقة عملك'],
+    'ct.p':['Fill in the form and we will email you to set a time. The demo uses examples from your trade, and there is no commitment.','Remplissez le formulaire et nous vous écrirons pour fixer un créneau. La démo s’appuie sur des exemples de votre métier, sans engagement.','املأ الاستمارة وسنراسلك عبر البريد لتحديد موعد. يعتمد العرض على أمثلة من مهنتك، ودون أي التزام.'],
+    'next.h':['What happens next','La suite','ما الخطوات التالية'],
+    'next.1':['We reply by email to agree on a time','Nous vous répondons par email pour fixer un créneau','نرد عليك عبر البريد لتحديد موعد'],
+    'next.2':['A short video or phone call where we show the product with examples from your trade','Un court appel vidéo ou téléphonique pour vous montrer le produit avec des exemples de votre métier','مكالمة قصيرة بالفيديو أو الهاتف نعرض فيها المنتج بأمثلة من مهنتك'],
+    'next.3':['You decide in your own time. No commitment and no payment details asked','Vous décidez à votre rythme. Sans engagement, aucune donnée de paiement demandée','تقرر في الوقت الذي يناسبك. دون التزام ودون طلب أي معلومات دفع'],
+    'ct.loc':['Rabat, Morocco','Rabat, Maroc','الرباط، المغرب'],
+    'ct.li':['Neptus on LinkedIn','Neptus sur LinkedIn','Neptus على لينكدإن'],
+    'f.product':['Which product interests you','Quel produit vous intéresse','أي منتج يهمك'],
+    'f.o1':['Medical practice','Cabinet médical','عيادة طبية'],
+    'f.o2':['Café or restaurant','Café ou restaurant','مقهى أو مطعم'],
+    'f.unsure':['Not sure yet','Pas encore sûr','لست متأكدًا بعد'],
+    'f.unsure.s':['Help me choose','Aidez moi à choisir','ساعدني في الاختيار'],
+    'f.name':['Your name','Votre nom','اسمك'],
+    'f.company':['Business name','Nom de l’entreprise','اسم النشاط'],
+    'f.email':['Email','Email','البريد الإلكتروني'],
+    'f.phone':['Phone','Téléphone','الهاتف'],
+    'f.optional':['(optional)','(facultatif)','(اختياري)'],
+    'f.city':['City','Ville','المدينة'],
+    'f.size':['Team size','Taille de l’équipe','حجم الفريق'],
+    'f.choose':['Choose one','Choisissez','اختر'],
+    'f.size.1':['1 person','1 personne','شخص واحد'],
+    'f.size.2':['2 to 5 people','2 à 5 personnes','من 2 إلى 5 أشخاص'],
+    'f.size.3':['6 to 15 people','6 à 15 personnes','من 6 إلى 15 شخصًا'],
+    'f.size.4':['More than 15','Plus de 15','أكثر من 15'],
+    'f.when':['Best time for the call','Meilleur moment pour l’appel','أنسب وقت للمكالمة'],
+    'f.when.1':['Weekday morning','En semaine, le matin','صباح أيام الأسبوع'],
+    'f.when.2':['Weekday afternoon','En semaine, l’après midi','بعد الظهر في أيام الأسبوع'],
+    'f.when.3':['Saturday morning','Samedi matin','صباح السبت'],
+    'f.msg':['What slows your team down today','Qu’est ce qui ralentit votre équipe aujourd’hui','ما الذي يبطئ فريقك اليوم'],
+    'f.privacy':['We only use these details to organise your demo.','Nous utilisons ces informations uniquement pour organiser votre démo.','نستخدم هذه المعلومات فقط لتنظيم عرضك التجريبي.'],
+    'f.submit':['Request my demo','Demander ma démo','اطلب عرضي التجريبي'],
+    'f.sending':['Sending','Envoi en cours','جارٍ الإرسال'],
+    'sent.h':['Request received','Demande reçue','تم استلام طلبك'],
+    'sent.p1':['Thank you. We will write to','Merci. Nous vous écrirons à','شكرًا. سنراسلك على'],
+    'sent.p2':['to set a time for your demo.','pour fixer l’heure de votre démo.','لتحديد موعد عرضك التجريبي.'],
+    'mail.h':['Last step: send it from your email','Dernière étape : envoyez la depuis votre email','الخطوة الأخيرة: أرسله من بريدك'],
+    'mail.p':['Your request is ready. Open it in your email app and press send, or copy it and send it to','Votre demande est prête. Ouvrez la dans votre messagerie et appuyez sur envoyer, ou copiez la et envoyez la à','طلبك جاهز. افتحه في تطبيق البريد واضغط إرسال، أو انسخه وأرسله إلى'],
+    'mail.open':['Open in my email app','Ouvrir dans ma messagerie','فتح في تطبيق البريد'],
+    'done.copy':['Copy request','Copier la demande','نسخ الطلب'],
+    'done.copied':['Copied','Copiée','تم النسخ'],
+    'done.fail':['Copy failed. Select the text above','Échec de la copie. Sélectionnez le texte ci dessus','تعذر النسخ. حدد النص أعلاه'],
+    'done.edit':['Edit','Modifier','تعديل'],
+    'done.new':['Send another request','Envoyer une autre demande','إرسال طلب آخر'],
+    'e.name':['Enter your name','Saisissez votre nom','أدخل اسمك'],
+    'e.company':['Enter your business name','Saisissez le nom de l’entreprise','أدخل اسم نشاطك'],
+    'e.email1':['Enter your email','Saisissez votre email','أدخل بريدك الإلكتروني'],
+    'e.email2':['This email looks incomplete. Check it and try again.','Cet email semble incomplet. Vérifiez le et réessayez.','يبدو هذا البريد غير مكتمل. تحقق منه وحاول مجددًا.'],
+    'e.phone':['Check the phone number','Vérifiez le numéro de téléphone','تحقق من رقم الهاتف'],
+    'e.send':['Sending failed. Check your connection and try again, or email us at','L’envoi a échoué. Vérifiez votre connexion et réessayez, ou écrivez nous à','تعذر الإرسال. تحقق من اتصالك وحاول مجددًا، أو راسلنا على'],
+    'm.subject':['Demo request','Demande de démo','طلب عرض تجريبي'],
+    'm.hello':['Hello Neptus,','Bonjour Neptus,','مرحبًا Neptus،'],
+    'm.intro':['I would like a demo.','Je souhaite une démo.','أرغب في عرض تجريبي.'],
+    'm.product':['Product','Produit','المنتج'],
+    'm.name':['Name','Nom','الاسم'],
+    'm.company':['Business','Entreprise','النشاط'],
+    'm.email':['Email','Email','البريد'],
+    'm.phone':['Phone','Téléphone','الهاتف'],
+    'm.city':['City','Ville','المدينة'],
+    'm.size':['Team size','Taille de l’équipe','حجم الفريق'],
+    'm.when':['Best time','Meilleur moment','أنسب وقت'],
+    'm.msg':['Notes','Remarques','ملاحظات'],
+    'foot.tag':['Business software built for how Morocco works. Made in Rabat.','Des logiciels de gestion pensés pour le Maroc. Conçus à Rabat.','برامج تسيير مصممة لطريقة العمل في المغرب. صُنعت في الرباط.'],
+    'foot.about':['About us','À propos','من نحن'],
+    'foot.legal':['Legal','Mentions légales','قانوني'],
+    'foot.privacy':['Privacy policy','Politique de confidentialité','سياسة الخصوصية'],
+    'foot.terms':['Terms of use','Conditions d’utilisation','شروط الاستخدام'],
+    'foot.rights':['© 2026 Neptus. All rights reserved','© 2026 Neptus. Tous droits réservés','© 2026 Neptus. جميع الحقوق محفوظة']
+  };
+
+  const FAQ = {
+    en: [
+      ['What does Neptus do?','We build subscription software for small and medium businesses in Morocco. Each product is made for one trade, so it fits how that team already works.'],
+      ['Which products are available?','Neptus Med for private medical practices and Neptus Food for cafés and restaurants. If your business is neither, tell us about it: we are choosing our next trade.'],
+      ['How does the demo work?','Send the demo form. We reply by email to agree on a time, then show you the product on a short video or phone call, with examples from your trade.'],
+      ['Does my team need technical skills?','No. We train each role, the doctor, the assistant and the owner, and every product comes with short guides and videos.'],
+      ['What happens when the internet goes down?','Neptus Med keeps working offline on the Windows app and syncs once the connection returns.'],
+      ['Is patient data safe?','Accounts use two step sign in, the local copy is encrypted, and every change is written to an audit log. Our statistics never contain names, phone numbers or medical details.'],
+      ['Which languages are supported?','French and Arabic, plus English in Neptus Med. Dates, amounts and phone numbers follow Moroccan formats.'],
+      ['How much does it cost?','Each product is a subscription. Book a demo and we will share current prices for your size of business.'],
+      ['Can I leave with my data?','Yes. The owner can export all of the business data at any time.']
+    ],
+    fr: [
+      ['Que fait Neptus ?','Nous concevons des logiciels par abonnement pour les petites et moyennes entreprises au Maroc. Chaque produit est fait pour un métier, pour correspondre à la façon dont l’équipe travaille déjà.'],
+      ['Quels produits sont disponibles ?','Neptus Med pour les cabinets médicaux privés et Neptus Food pour les cafés et restaurants. Si votre activité est différente, parlez nous en : nous choisissons notre prochain métier.'],
+      ['Comment se passe la démo ?','Envoyez le formulaire de démo. Nous vous répondons par email pour fixer un créneau, puis nous vous montrons le produit lors d’un court appel vidéo ou téléphonique, avec des exemples de votre métier.'],
+      ['Mon équipe a t elle besoin de compétences techniques ?','Non. Nous formons chaque rôle, le médecin, l’assistante et le titulaire, et chaque produit est livré avec des guides et des vidéos courtes.'],
+      ['Que se passe t il quand internet coupe ?','Neptus Med continue de fonctionner hors ligne sur l’application Windows et se synchronise dès le retour de la connexion.'],
+      ['Les données patients sont elles protégées ?','Les comptes utilisent la double authentification, la copie locale est chiffrée et chaque modification est inscrite dans un journal. Nos statistiques ne contiennent jamais de noms, de numéros ou d’informations médicales.'],
+      ['Quelles langues sont disponibles ?','Le français et l’arabe, plus l’anglais dans Neptus Med. Les dates, montants et numéros suivent les formats marocains.'],
+      ['Combien ça coûte ?','Chaque produit est un abonnement. Demandez une démo et nous vous communiquerons les tarifs actuels selon la taille de votre entreprise.'],
+      ['Puis je partir avec mes données ?','Oui. Le titulaire peut exporter toutes les données de l’entreprise à tout moment.']
+    ],
+    ar: [
+      ['ماذا تفعل Neptus؟','نطوّر برامج بالاشتراك للمقاولات الصغيرة والمتوسطة في المغرب. كل منتج مصمم لمهنة واحدة، ليتلاءم مع طريقة عمل الفريق.'],
+      ['ما المنتجات المتوفرة؟','Neptus Med للعيادات الطبية الخاصة، وNeptus Food للمقاهي والمطاعم. إن كان نشاطك مختلفًا فحدثنا عنه، فنحن نختار مهنتنا القادمة.'],
+      ['كيف يتم العرض التجريبي؟','أرسل استمارة العرض. نرد عليك عبر البريد لتحديد موعد، ثم نعرض لك المنتج في مكالمة قصيرة بالفيديو أو الهاتف، بأمثلة من مهنتك.'],
+      ['هل يحتاج فريقي إلى مهارات تقنية؟','لا. ندرّب كل دور، الطبيب والمساعدة وصاحب العيادة، وكل منتج يأتي مع أدلة وفيديوهات قصيرة.'],
+      ['ماذا يحدث عند انقطاع الإنترنت؟','يستمر Neptus Med في العمل دون اتصال على تطبيق ويندوز، ويزامن البيانات فور عودة الاتصال.'],
+      ['هل بيانات المرضى آمنة؟','تستخدم الحسابات التحقق بخطوتين، والنسخة المحلية مشفرة، وكل تعديل يُسجل. ولا تتضمن إحصاءاتنا أبدًا أسماء أو أرقام هواتف أو معلومات طبية.'],
+      ['ما اللغات المتوفرة؟','العربية والفرنسية، والإنجليزية أيضًا في Neptus Med. التواريخ والمبالغ وأرقام الهاتف بالصيغ المغربية.'],
+      ['كم التكلفة؟','كل منتج يعمل بالاشتراك. اطلب عرضًا تجريبيًا وسنشاركك الأسعار الحالية حسب حجم نشاطك.'],
+      ['هل يمكنني المغادرة مع بياناتي؟','نعم. يمكن لصاحب النشاط تصدير جميع البيانات في أي وقت.']
+    ]
+  };
+
+  let lang = 'en', product = 'med', formProductTouched = false;
+  const t = k => { const v = I18N[k]; return v ? (v[LANGS.indexOf(lang)] || v[0]) : k; };
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const load = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- tagline ---------- */
+  const tag = document.getElementById('tagline');
+  let ticking = false;
+  const updateTag = () => {
+    const line = innerHeight * 0.65;
+    tag.querySelectorAll('.w').forEach((w, i) => { if (!w.classList.contains('on') && w.getBoundingClientRect().top < line) setTimeout(() => w.classList.add('on'), i * 40); });
+    ticking = false;
+  };
+  const renderTagline = () => {
+    tag.innerHTML = [t('tag.1'), t('tag.2')].map(l => l.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')).join('<br>');
+    if (reduce) tag.querySelectorAll('.w').forEach(w => w.classList.add('on')); else updateTag();
+  };
+  if (!reduce) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateTag); } }, { passive: true });
+
+  const renderFaq = () => {
+    document.getElementById('faq-list').innerHTML = FAQ[lang].map(([q, a]) =>
+      `<details><summary class="title-3">${q}<i class="ph ph-plus"></i></summary><dd class="body-3">${a}</dd></details>`).join('');
+  };
+
+  /* ---------- form rules (declared early: language changes re-check fields) ---------- */
+  const form = document.getElementById('form');
+  const rules = {
+    name: v => v.trim() ? '' : t('e.name'),
+    company: v => v.trim() ? '' : t('e.company'),
+    email: v => !v.trim() ? t('e.email1') : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : t('e.email2'),
+    phone: v => !v.trim() || v.replace(/\D/g, '').length >= 9 ? '' : t('e.phone')
+  };
+  const check = el => {
+    const msg = rules[el.name](el.value);
+    document.getElementById('e-' + el.name).textContent = msg;
+    el.setAttribute('aria-invalid', !!msg);
+    return !msg;
+  };
+
+  /* ---------- dropdowns (products menu, language menu) ---------- */
+  const dds = [...document.querySelectorAll('[data-dd]')];
+  const closeDds = except => dds.forEach(d => {
+    if (d === except) return;
+    d.querySelector('button').setAttribute('aria-expanded', 'false');
+    d.querySelector('.dd-panel').classList.remove('open');
+  });
+  dds.forEach(d => {
+    const b = d.querySelector('button'), p = d.querySelector('.dd-panel');
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      closeDds(d);
+      b.setAttribute('aria-expanded', open); p.classList.toggle('open', open);
+      if (open) { const first = p.querySelector('[aria-checked=true]') || p.querySelector('a,button'); first && first.focus({ preventScroll: true }); }
+    });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('[data-dd]')) closeDds(); });
+
+  /* ---------- language ---------- */
+  const nodes = [...document.querySelectorAll('[data-i18n]')];
+  const setLang = l => {
+    lang = LANGS.includes(l) ? l : 'en';
+    const root = document.documentElement;
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(n => { n.textContent = t(n.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(n => n.setAttribute('aria-label', t(n.dataset.i18nAria)));
+    document.getElementById('lang-name').textContent = NAMES[lang][0];
+    document.getElementById('lang-code').textContent = NAMES[lang][1];
+    document.querySelectorAll('.lang-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.l === lang));
+    document.querySelectorAll('.foot-lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+    renderFaq(); renderTagline();
+    form.querySelectorAll('[aria-invalid=true]').forEach(check);
+    if (!document.getElementById('done-mail').hidden) buildMail();
+    store('neptus-lang', lang);
+  };
+  document.querySelectorAll('.lang-opt, .foot-lang button').forEach(b => b.addEventListener('click', () => {
+    setLang(b.dataset.l);
+    if (b.classList.contains('lang-opt')) { closeDds(); document.querySelector('.lang-btn').focus({ preventScroll: true }); }
+  }));
+
+  /* ---------- product switching (hero, products section, menus, form) ---------- */
+  const stage = document.getElementById('stage');
+  const cap = document.getElementById('sw-cap');
+  const setProduct = (p, focusTab) => {
+    product = p === 'food' ? 'food' : 'med';
+    stage.dataset.p = product;
+    document.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== product; if (!el.hidden) el.classList.add('in'); });
+    document.querySelectorAll('.sw[data-p]').forEach(b => {
+      const on = b.dataset.p === product;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    });
+    cap.dataset.i18n = 'hero.' + product + '.cap'; cap.textContent = t(cap.dataset.i18n);
+    if (!formProductTouched) form.querySelector(`input[name=product][value=${product}]`).checked = true;
+    if (focusTab) focusTab.focus();
+    store('neptus-product', product);
+  };
+  document.querySelectorAll('.switch').forEach(sw => {
+    const tabs = [...sw.querySelectorAll('.sw')];
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => setProduct(b.dataset.p));
+      b.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(i + 1) % tabs.length];
+        setProduct(next.dataset.p, next);
+      });
+    });
+  });
+  document.querySelectorAll('a[data-product]').forEach(a => a.addEventListener('click', () => {
+    setProduct(a.dataset.product);
+    if (a.getAttribute('href') === '#contact') { formProductTouched = true; form.querySelector(`input[name=product][value=${a.dataset.product}]`).checked = true; }
+    closeDds(); setMenu(false);
+  }));
+  form.querySelectorAll('input[name=product]').forEach(r => r.addEventListener('change', () => { formProductTouched = true; }));
+
+  /* ---------- mobile menu ---------- */
+  const menuBtn = document.querySelector('.menu-btn'), sheet = document.getElementById('sheet');
+  const sheetItems = [...sheet.children];
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', open);
+    sheet.classList.toggle('open', open); sheet.setAttribute('aria-hidden', !open);
+    sheetItems.forEach((a, i) => a.style.transitionDelay = open ? Math.min(i * 60, 400) + 'ms' : '0ms');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.addEventListener('click', () => { closeDds(); setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeDds(); } });
+
+  /* ---------- reveals and current nav item ---------- */
+  const revealObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : revealObs.observe(el));
+  const navLinks = [...document.querySelectorAll('.nav-links > a')];
+  const navObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['security', 'company', 'faq', 'contact'].forEach(id => navObs.observe(document.getElementById(id)));
+
+  /* ---------- demo request ---------- */
+  const mailShown = CONFIG.email || '{{contact email}}';
+  ['mail-text', 'mail-to'].forEach(id => {
+    const el = document.getElementById(id);
+    el.textContent = mailShown;
+    if (CONFIG.email) el.classList.remove('todo');
+  });
+  Object.keys(rules).forEach(n => form.elements[n].addEventListener('blur', () => check(form.elements[n])));
+  const donePanels = { sent: document.getElementById('done-sent'), mail: document.getElementById('done-mail') };
+  const sendErr = document.getElementById('send-err');
+  const submitBtn = document.getElementById('submit');
+  let body = '', data = null;
+
+  const optText = (name) => {
+    const el = form.elements[name];
+    if (el.tagName === 'SELECT') return el.value ? el.options[el.selectedIndex].textContent : '';
+    const r = form.querySelector(`input[name=${name}]:checked`);
+    return r ? r.closest('label').querySelector('[data-i18n]').textContent : '';
+  };
+  const productName = () => {
+    const v = form.querySelector('input[name=product]:checked').value;
+    return v === 'med' ? 'Neptus Med' : v === 'food' ? 'Neptus Food' : t('f.unsure');
+  };
+  function buildMail() {
+    const rows = [
+      ['m.product', productName()], ['m.name', data.name], ['m.company', data.company], ['m.email', data.email],
+      ['m.phone', data.phone], ['m.city', data.city], ['m.size', optText('size')], ['m.when', optText('when')]
+    ].filter(r => r[1]).map(([k, v]) => `${t(k)}${lang === 'fr' ? ' : ' : ': '}${v}`);
+    body = [t('m.hello'), '', t('m.intro'), '', ...rows].concat(data.msg ? ['', t('m.msg') + (lang === 'fr' ? ' :' : ':'), data.msg] : []).join('\n');
+    document.getElementById('msg-out').textContent = body;
+    const subject = `${t('m.subject')} · ${productName()} · ${data.company}`;
+    document.getElementById('mailto').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+  const show = which => {
+    form.hidden = !!which;
+    Object.entries(donePanels).forEach(([k, el]) => { el.hidden = k !== which; });
+    if (which) donePanels[which].querySelector('h3').setAttribute('tabindex', '-1'), donePanels[which].querySelector('h3').focus({ preventScroll: true });
+    document.querySelector('.form-card').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    sendErr.hidden = true;
+    const fields = Object.keys(rules).map(n => form.elements[n]);
+    if (!fields.map(check).every(Boolean)) { fields.find(el => el.getAttribute('aria-invalid') === 'true').focus(); return; }
+    const f = Object.fromEntries(new FormData(form));
+    data = { product: f.product, name: f.name.trim(), company: f.company.trim(), email: f.email.trim(), phone: (f.phone || '').trim(), city: (f.city || '').trim(), size: f.size || '', when: f.when || '', msg: (f.msg || '').trim(), lang };
+
+    if (CONFIG.formEndpoint) {
+      submitBtn.setAttribute('aria-busy', 'true');
+      const label = submitBtn.querySelector('span'); label.textContent = t('f.sending');
+      try {
+        const res = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+        if (!res.ok) throw new Error(res.status);
+        document.getElementById('sent-email').textContent = data.email;
+        show('sent');
+      } catch (err) {
+        sendErr.textContent = `${t('e.send')} ${mailShown}`;
+        sendErr.hidden = false;
+      } finally {
+        submitBtn.removeAttribute('aria-busy'); label.textContent = t('f.submit');
+      }
+      return;
+    }
+    buildMail();
+    show('mail');
+  });
+  document.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', () => { show(null); form.elements.name.focus(); }));
+  const copyBtn = document.getElementById('copy'), copyLabel = document.getElementById('copy-label');
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(body); copyLabel.textContent = t('done.copied'); }
+    catch (e) { copyLabel.textContent = t('done.fail'); }
+    setTimeout(() => { copyLabel.textContent = t('done.copy'); }, 2400);
+  });
+
+  /* ---------- start ---------- */
+  let startLang = load('neptus-lang');
+  if (!startLang) { const nl = (navigator.language || 'en').slice(0, 2); startLang = LANGS.includes(nl) ? nl : 'en'; }
+  setLang(startLang);
+  setProduct(load('neptus-product') || 'med');
+}
+</script>
+</body>
+</html>
