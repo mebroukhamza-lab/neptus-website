@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neptus</title>
-<meta name="claude:search" content="Company website for Neptus, a software company in Rabat that builds subscription software for Moroccan businesses, in English, French and Arabic. Visitors pick a language from a labelled globe menu, switch between the two products, Neptus Med for private medical practices and Neptus Food for cafés and restaurants, to change the large product preview, and send a demo request through a form that prepares an email. Light SaaS homepage with indigo, teal and orange accents.">
+<meta name="claude:search" content="Company website for Neptus, a software company in Rabat that builds subscription software for Moroccan businesses, in English, French and Arabic. Visitors pick a language from a labelled globe menu, switch between the two products, Neptus Med for private medical practices and Neptus Food for cafés and restaurants, to change the large product preview, and send a demo request through a form that prepares an email. Light SaaS homepage with a planet hero, large numbers, accordions and indigo, teal and orange accents.">
 <meta name="description" content="Neptus is a software company in Rabat. We build Neptus Med for private medical practices and Neptus Food for cafés and restaurants, in French and Arabic.">
 <meta property="og:title" content="Neptus · Business software built for how Morocco works">
 <meta property="og:description" content="Neptus Med for private medical practices, Neptus Food for cafés and restaurants. Made in Rabat.">
@@ -25,12 +25,12 @@
   --med:#0F766E;--med-soft:#DDF3EE;--food:#C2410C;--food-soft:#FDEBDD;--rose:#BE185D;--rose-soft:#FCE7F1;
   --night:#0B0D14;--night-2:#151927;
   --ok:#16A34A;--ok-soft:#E8F5EC;--warn:#B45309;--warn-soft:#FBF1E4;--err:#DC2626;
-  --ease:cubic-bezier(0.22,1,0.36,1);
+  --ease:cubic-bezier(0.22,1,0.36,1);--slow:.8s;
   --shadow-s:0 1px 2px rgba(0,0,0,.05);--shadow-f:0 8px 24px rgba(0,0,0,.06);
   --font:Geist,"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif}
 :root:lang(ar){--font:"IBM Plex Sans Arabic",Geist,"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:24px;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -73,7 +73,7 @@ p,li,dd{text-wrap:pretty}
 
 /* layout */
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-section{padding:96px 0}
+section{padding:112px 0}
 .white{background:var(--card);border-block:1px solid var(--line)}
 .eyebrow{color:var(--accent);font-size:14px;line-height:20px;font-weight:500}
 .sec-head{max-width:680px;display:grid;gap:16px;margin-bottom:48px}
@@ -81,21 +81,21 @@ section{padding:96px 0}
 .skip:focus{transform:translateY(80px)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;min-height:44px;border-radius:10px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),color .2s var(--ease),opacity .2s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;min-height:48px;border-radius:9999px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),color .2s var(--ease),opacity .2s var(--ease)}
 .btn:active{transform:scale(0.98)}
-.btn-primary{background:var(--ink);color:#fff}
-.btn-primary:hover{background:#273244}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#372FA8}
+.btn i{transition:transform .3s var(--ease)}
+.btn:hover .ph-arrow-right{transform:translateX(4px)}
+[dir=rtl] .btn:hover .ph-arrow-right{transform:scaleX(-1) translateX(4px)}
 .btn-secondary{background:var(--card);color:var(--ink);border-color:var(--line2);box-shadow:var(--shadow-s)}
 .btn-secondary:hover{background:var(--raised)}
-.btn-light{background:#fff;color:var(--accent)}
-.btn-light:hover{background:var(--accent-soft)}
-.btn-ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.btn-ghost-light:hover{background:rgba(255,255,255,.1)}
-.btn-sm{min-height:36px;padding:8px 12px;border-radius:8px}
+.btn-sm{min-height:40px;padding:8px 16px}
 .btn[aria-busy=true]{opacity:.6;pointer-events:none}
 
 /* nav */
-.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:16px;padding:8px;padding-inline-start:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow-s);width:max-content;max-width:calc(100% - 32px)}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:16px;height:72px;padding:0 max(32px,calc((100% - 1176px)/2));border-bottom:1px solid transparent;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.nav.scrolled{border-color:var(--line);box-shadow:0 4px 24px rgba(17,24,39,.06)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:Geist,sans-serif;font-size:18px;line-height:24px;font-weight:600;margin-inline-end:8px}
 .brand img{width:28px;height:28px}
 .nav-links{display:flex;align-items:center;gap:4px}
@@ -104,7 +104,7 @@ section{padding:96px 0}
 .nav-links > a[aria-current=true]{color:var(--ink);background:var(--raised)}
 .dd-btn .ph-caret-down{font-size:12px;transition:transform .2s var(--ease)}
 .dd-btn[aria-expanded=true] .ph-caret-down{transform:rotate(180deg)}
-.nav-end{display:flex;align-items:center;gap:8px;margin-inline-start:8px}
+.nav-end{display:flex;align-items:center;gap:12px;margin-inline-start:auto}
 .dd{position:relative}
 .dd-panel{position:absolute;top:calc(100% + 12px);inset-inline-start:0;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(17,24,39,.12);padding:8px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .dd-panel.open{opacity:1;transform:none;pointer-events:auto}
@@ -120,7 +120,7 @@ section{padding:96px 0}
 .tile.ask{background:var(--accent-soft);color:var(--accent)}
 
 /* language picker */
-.lang-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-size:14px;line-height:20px;font-weight:500;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:9999px;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-size:14px;line-height:20px;font-weight:500;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
 .lang-btn:hover,.lang-btn[aria-expanded=true]{background:var(--raised)}
 .lang-btn .ph-globe{font-size:18px;color:var(--accent)}
 .lang-btn .ph-caret-down{font-size:12px;color:var(--mute)}
@@ -147,20 +147,48 @@ section{padding:96px 0}
 .sheet .btn{margin-top:16px}
 
 /* hero */
-.hero{padding:128px 0 0;background:var(--accent-soft)}
-.hero-copy{display:grid;gap:24px;justify-items:center;text-align:center;max-width:880px;margin:0 auto}
-.hero-copy h1{max-width:840px}
-.hero-copy .lede{max-width:680px}
+.hero{padding:72px 0 0;background:var(--accent-soft);overflow:hidden}
+.hero .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;min-height:600px;padding-block:64px}
+.hero-copy{display:grid;gap:24px;justify-items:start}
+.hero-copy h1,.hero-copy .lede{max-width:680px}
 .news{display:inline-flex;align-items:center;gap:8px;padding:4px;padding-inline-end:12px;border-radius:9999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--sec);transition:border-color .2s var(--ease),color .2s var(--ease)}
 .news:hover{border-color:rgba(67,56,202,.35);color:var(--ink)}
-.news b{font-weight:500;background:var(--accent);color:#fff;border-radius:9999px;padding:2px 8px}
+.news b{flex:none;font-weight:500;background:var(--accent);color:#fff;border-radius:9999px;padding:2px 8px}
 .news i{color:var(--accent)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .ctas{justify-content:center}
+.orbit{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin-inline:auto}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit circle{fill:none;stroke:rgba(67,56,202,.24);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:0}
+.orbit > img{position:absolute;inset:19%;width:62%;height:62%}
+.orb-card{position:absolute;display:flex;align-items:center;gap:12px;padding:12px;padding-inline-end:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 32px rgba(17,24,39,.12);text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.orb-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(17,24,39,.16)}
+.orb-card b{display:block;font-weight:500;font-size:15px;line-height:20px}
+.orb-card small{display:block;font-size:12px;line-height:16px;color:var(--mute)}
+.orb-1{top:12%;inset-inline-start:0}
+.orb-2{bottom:12%;inset-inline-end:0}
+/* one entrance on load */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes planet{from{opacity:0;transform:scale(.88) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hero-copy > *{animation:rise var(--slow) var(--ease) both}
+.hero-copy > :nth-child(2){animation-delay:.08s}.hero-copy > :nth-child(3){animation-delay:.16s}.hero-copy > :nth-child(4){animation-delay:.24s}
+.orbit > img{animation:planet 1.4s var(--ease) both}
+.orbit circle{animation:draw 1.6s var(--ease) .2s both}
+.orb-1{animation:rise var(--slow) var(--ease) .6s backwards}.orb-2{animation:rise var(--slow) var(--ease) .75s backwards}
+/* language change fades the page instead of snapping */
+main,footer{transition:opacity .2s var(--ease)}
+.swap main,.swap footer{opacity:0}
+
+/* numbers */
+.numbers{padding:80px 0 64px;background:var(--card)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:center}
+.num{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+.num dd{font-family:Geist,sans-serif;font-size:96px;line-height:96px;font-weight:600;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
+.num:nth-child(1) dd{color:var(--accent)}.num:nth-child(2) dd{color:var(--med)}.num:nth-child(3) dd{color:var(--food)}
+.num dt{color:var(--sec)}
 
 /* product switch, used in hero and products section */
-.switch-wrap{display:grid;justify-items:center;gap:12px;margin-top:40px}
-.switch{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.switch{display:inline-flex;gap:4px;padding:4px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s)}
 .sw{display:grid;grid-template-columns:32px auto;column-gap:12px;align-items:center;text-align:start;border:0;background:transparent;border-radius:12px;padding:8px 16px;padding-inline-start:8px;min-height:56px;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}
 .sw .tile{grid-row:span 2;width:32px;height:32px;border-radius:8px;font-size:18px}
 .sw b{font-weight:500;font-size:15px;line-height:20px}
@@ -168,14 +196,13 @@ section{padding:96px 0}
 .sw:hover{background:var(--bg)}
 .sw[aria-selected=true]{background:var(--ink);color:#fff}
 .sw[aria-selected=true] small{color:#A3A9B8}
-.sw-cap{color:var(--sec)}
 
-.stage{--p:var(--med);margin-top:24px;background:var(--p);border-radius:24px 24px 0 0;padding:40px 40px 0;transition:background-color .5s var(--ease)}
+.stage{--p:var(--med);background:var(--p);border-radius:32px;padding:56px 56px 0;overflow:hidden;transition:background-color .5s var(--ease)}
 .stage[data-p=food]{--p:var(--food)}
 .stage .win{max-width:1080px;margin:0 auto;border-radius:16px 16px 0 0;border-bottom:0;box-shadow:0 -8px 48px rgba(0,0,0,.22)}
 .stage .win:not([hidden]){animation:win-in .5s var(--ease)}
 @keyframes win-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero-note{padding:12px 0;text-align:center;color:var(--mute)}
+.hero-note{margin-top:12px;text-align:center;color:var(--mute)}
 
 /* mock app windows (always left to right, French sample data) */
 .win{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-f);overflow:hidden;direction:ltr;text-align:left;font-family:Geist,sans-serif}
@@ -221,19 +248,19 @@ section{padding:96px 0}
 .bubble-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--mute);margin-top:4px}
 .bubble-meta i{color:#2563EB}
 
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease);transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
 
 /* trust strip */
-.strip{padding:32px 0;background:var(--card);border-bottom:1px solid var(--line)}
+.strip{margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
 .strip-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .strip ul{display:flex;flex-wrap:wrap;gap:12px 32px}
 .strip li{display:inline-flex;align-items:center;gap:8px;color:var(--sec)}
 .strip li i{font-size:18px;color:var(--mute)}
 
 /* problem / solution */
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.vs > div{padding:32px;display:grid;gap:24px;align-content:start}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}
+.vs > div{padding:40px;display:grid;gap:24px;align-content:start}
 .vs > div + div{border-inline-start:1px solid var(--line);background:var(--accent-soft)}
 .vs ul{display:grid;gap:16px}
 .vs li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
@@ -241,21 +268,28 @@ section{padding:96px 0}
 .vs .good li i{color:var(--accent)}
 
 /* products */
-.prod-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
-.prod-head .sec-head{margin-bottom:0}
-.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-.product:not([hidden]){animation:win-in .5s var(--ease)}
-.p-copy{display:grid;gap:24px}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
-.feat li{display:grid;gap:4px}
-.facts-row{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:16px;border-top:1px solid var(--line)}
+.prod-head{display:grid;justify-items:center;gap:32px;text-align:center;margin-bottom:40px}
+.prod-head .sec-head{margin-bottom:0;justify-items:center}
+.product{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start;margin-top:64px}
+.product:not([hidden]){animation:win-in .6s var(--ease)}
+.p-copy{display:grid;gap:24px;justify-items:start}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.feat li{display:grid;gap:8px;align-content:start;padding:24px;border-radius:20px;transition:transform .4s var(--ease)}
+.feat li:hover{transform:translateY(-4px)}
+.feat i{font-size:24px;margin-bottom:8px}
+.med .feat li{background:var(--med-soft)}.food .feat li{background:var(--food-soft)}
+.med .feat i,.med .eyebrow,.med .facts-row i{color:var(--med)}
+.food .feat i,.food .eyebrow,.food .facts-row i{color:var(--food)}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px 24px}
 .facts-row > span{display:inline-flex;gap:8px;align-items:center;color:var(--sec)}
 .facts-row i{font-size:16px}
-.med .eyebrow,.med .facts-row i{color:var(--med)}
-.food .eyebrow,.food .facts-row i{color:var(--food)}
-.med > figure{box-shadow:0 0 0 24px var(--med-soft);margin:24px}
-.food > figure{box-shadow:0 0 0 24px var(--food-soft);margin:24px}
 .p-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:8px;vertical-align:1px}
+
+/* two way panel */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:32px;background:var(--accent-soft);border:1px solid rgba(67,56,202,.12)}
+.duo > div{display:grid;gap:16px;justify-items:center;align-content:start;text-align:center;padding:64px 48px}
+.duo > div + div{border-inline-start:1px solid rgba(67,56,202,.12)}
+.duo .btn{margin-top:8px}
 
 /* table */
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
@@ -286,31 +320,47 @@ td{font-size:14px;line-height:20px}
 .tagline .w.on{color:#fff}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2)}
-.step{padding:32px;padding-inline-start:0;display:grid;gap:12px;align-content:start}
-.step + .step{padding-inline-start:32px;border-inline-start:1px solid var(--line)}
-.step-n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.center{margin-inline:auto;text-align:center;justify-items:center}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.steps::before{content:"";position:absolute;top:40px;inset-inline:16.66%;height:2px;background:var(--line2);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .3s}
+[dir=rtl] .steps::before{transform-origin:right}
+.steps.in::before{transform:none}
+.step{position:relative;display:grid;gap:12px;justify-items:center;align-content:start;text-align:center}
+.step-n{display:grid;place-items:center;width:80px;height:80px;border-radius:9999px;font-size:32px;margin-bottom:12px;background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 12px var(--card)}
 .step:nth-child(2) .step-n{background:var(--med-soft);color:var(--med)}
 .step:nth-child(3) .step-n{background:var(--food-soft);color:var(--food)}
 
-/* principles */
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
-.rules li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
-.rules i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;font-size:20px}
-.rules li:nth-child(1) i{background:var(--accent-soft);color:var(--accent)}
-.rules li:nth-child(2) i{background:var(--med-soft);color:var(--med)}
-.rules li:nth-child(3) i{background:var(--food-soft);color:var(--food)}
-.rules li:nth-child(4) i{background:var(--rose-soft);color:var(--rose)}
-.rules li div{display:grid;gap:8px}
+/* accordions: principles and FAQ */
+.acc-item{border-bottom:1px solid var(--line2)}
+.acc-item:last-child{border-bottom:0}
+.acc-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:72px;padding:20px 0;border:0;background:transparent;text-align:start;cursor:pointer;transition:color .3s var(--ease)}
+.acc-btn:hover,.acc-btn[aria-expanded=true]{color:var(--accent)}
+.acc-btn i{flex:none;font-size:18px;transition:transform .4s var(--ease)}
+.acc-btn[aria-expanded=true] i{transform:rotate(180deg)}
+.acc-body{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .4s var(--ease),visibility .5s}
+.acc-body.open{grid-template-rows:1fr;visibility:visible;opacity:1}
+.acc-body > div{overflow:hidden}
+.acc-body p{padding-bottom:24px;padding-inline-end:48px;color:var(--sec)}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.rule-art{position:relative;min-height:440px;border-radius:32px;overflow:hidden;background:var(--accent);transition:background-color .6s var(--ease)}
+.rule-art[data-k="1"]{background:var(--med)}.rule-art[data-k="2"]{background:var(--food)}.rule-art[data-k="3"]{background:var(--rose)}
+.art{position:absolute;inset:0;display:grid;place-items:center;padding:40px;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.art.on{opacity:1;transform:none}
+.art .win{width:100%;max-width:400px;box-shadow:0 24px 48px rgba(0,0,0,.2)}
+.art .day{padding:20px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:20px}
+.line > span{display:inline-flex;align-items:center;gap:8px}
+.line i{font-size:18px;color:var(--mute)}
+.pbtn.rose{background:var(--rose)}.pbtn.ind{background:var(--accent)}
 
 /* company */
 .company{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
 .company-copy{display:grid;gap:24px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:16px}
 .fig{padding:20px 24px;display:flex;flex-direction:column-reverse;gap:4px;justify-content:flex-end}
 .fig + .fig{border-inline-start:1px solid var(--line)}
 .fig .n{font-size:30px;line-height:36px;font-weight:500}
-.fig:nth-child(1) .n{color:var(--accent)}.fig:nth-child(2) .n{color:var(--med)}.fig:nth-child(3) .n{color:var(--food)}
+.fig:nth-child(1) .n{color:var(--accent)}.fig:nth-child(2) .n{color:var(--food)}
 .todo{color:var(--warn)!important}
 .planet-card{background:var(--night);border-radius:24px;padding:48px;display:grid;place-items:center;gap:24px;color:#EEF0F5}
 .planet-card img{width:100%;max-width:320px;height:auto;aspect-ratio:1}
@@ -319,22 +369,11 @@ td{font-size:14px;line-height:20px}
 .person{display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .avatar{width:40px;height:40px;border-radius:9999px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-family:Geist,sans-serif;font-size:14px;line-height:20px;font-weight:500;flex:none}
 .avatar.alt{background:var(--med-soft);color:var(--med)}
+.avatar.alt2{background:var(--food-soft);color:var(--food)}
+.person:last-child:nth-child(odd){grid-column:1/-1}
 
 /* faq */
-.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
-.faq{display:grid;border-top:1px solid var(--line2)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;min-height:64px;transition:color .2s var(--ease)}
-.faq summary:hover{color:var(--accent)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary i{transition:transform .3s var(--ease);flex:none;color:var(--mute)}
-.faq details[open] summary i{transform:rotate(45deg)}
-.faq dd{padding:0 0 24px;padding-inline-end:48px;color:var(--sec)}
-
-/* closing band */
-.cta-band{background:var(--night);color:#fff;padding:96px 0}
-.cta-band .inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
-.cta-band p{color:#A3A9B8}
+.faq{max-width:840px;margin:0 auto;padding:16px 40px;border-radius:32px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-f)}
 
 /* demo request */
 #contact{background:var(--accent-soft)}
@@ -349,6 +388,15 @@ td{font-size:14px;line-height:20px}
 .c-list i{font-size:18px;color:var(--mute);margin-top:3px}
 .form-card{border:1px solid var(--line);border-radius:24px;padding:32px;background:var(--card);box-shadow:var(--shadow-f)}
 form{display:grid;gap:24px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:24px;border-radius:16px;background:var(--raised)}
+.way{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--sec);cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.way i{font-size:18px}
+.way:hover{color:var(--ink)}
+.way[aria-selected=true]{background:var(--card);color:var(--accent);box-shadow:var(--shadow-s)}
+.way-pane:not([hidden]){animation:rise .5s var(--ease)}
+.to{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;background:var(--accent-soft);font-size:14px;line-height:20px}
+.to i{font-size:18px;color:var(--accent)}
+#direct textarea{min-height:160px}
 .field{display:grid;gap:8px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px}
 .lbl{font-size:14px;line-height:20px;font-weight:500}
@@ -390,7 +438,14 @@ footer{background:var(--night);color:#EEF0F5;padding:64px 0 32px}
 .foot h3{font-size:14px;line-height:20px;font-weight:500;margin-bottom:12px;color:#fff}
 .foot ul{display:grid;gap:8px}
 .foot a{text-decoration:none;color:#A3A9B8;font-size:14px;line-height:20px;transition:color .2s var(--ease)}
-.foot a:hover{color:#fff}
+.foot a:hover,.foot-link:hover{color:#fff}
+.foot-link{border:0;background:transparent;padding:0;color:#A3A9B8;font-size:14px;line-height:20px;text-align:start;cursor:pointer;transition:color .2s var(--ease)}
+/* cookie notice */
+.cookie{position:fixed;inset-block-end:24px;inset-inline-end:24px;z-index:45;width:min(400px,calc(100vw - 32px));display:grid;gap:16px;padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--line2);box-shadow:0 16px 48px rgba(17,24,39,.16);animation:rise .6s var(--ease) both}
+.cookie[hidden]{display:none}
+.cookie-top{display:flex;align-items:center;gap:12px}
+.cookie-top i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:20px}
+.cookie-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .foot-lang{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--night-2);width:max-content;max-width:100%}
 .foot-lang button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:#A3A9B8;min-height:36px;padding:0 12px;border-radius:8px;cursor:pointer;font-size:14px;line-height:20px;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .foot-lang button:hover{color:#fff}
@@ -406,24 +461,24 @@ footer{background:var(--night);color:#EEF0F5;padding:64px 0 32px}
 @media (max-width:960px){
   .nav-links,.nav-end > .btn{display:none}
   .menu-btn{display:block}
-  .nav{width:calc(100% - 32px);justify-content:space-between;gap:8px}
-  .nav-end{margin-inline-start:auto}
-  .hero{padding-top:112px}
-  .product,.company,.contact,.sec-grid,.faq-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .nav{height:64px;padding:0 24px;gap:8px}
+  .hero{padding-top:64px}
+  .hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0;padding-block:40px}
+  .orbit{max-width:440px}
+  .rules{grid-template-columns:minmax(0,1fr);gap:32px}
+  .rule-art{min-height:400px}
+  .product,.company,.contact,.sec-grid{grid-template-columns:minmax(0,1fr);gap:48px}
   .vs{grid-template-columns:minmax(0,1fr)}
   .vs > div + div{border-inline-start:0;border-top:1px solid var(--line)}
-  .steps{grid-template-columns:minmax(0,1fr);border-top:0}
-  .step,.step + .step{padding:24px 0;border-inline-start:0;border-top:1px solid var(--line2)}
-  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fig:nth-child(3){border-inline-start:0}
-  .fig:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps::before{display:none}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cta-band .inner{grid-template-columns:minmax(0,1fr)}
   section{padding:80px 0}
   .tagline{padding:96px 0}
   .heading-1{font-size:36px;line-height:40px}
   .heading-2,.heading-3{font-size:30px;line-height:36px}
-  .stage{padding:24px 24px 0}
+  .stage{padding:32px 32px 0;border-radius:24px}
+  .num dd{font-size:72px;line-height:72px}
   .wb2{grid-template-columns:minmax(0,1fr)}
   .wb2 .aside{border-left:0;border-top:1px solid var(--line)}
 }
@@ -431,9 +486,21 @@ footer{background:var(--night);color:#EEF0F5;padding:64px 0 32px}
   .wrap{padding:0 16px}
   .lang-name{display:none}.lang-code{display:inline}
   .lang-btn{padding:0 8px}
-  .feat,.grid2,.team,.rules,.pick{grid-template-columns:minmax(0,1fr)}
+  .feat,.grid2,.team,.pick,.duo{grid-template-columns:minmax(0,1fr)}
+  .nav{padding:0 16px}
+  .nums{gap:12px}
+  .num dd{font-size:48px;line-height:48px}
+  .num dt{font-size:14px;line-height:20px}
+  .duo > div{padding:40px 24px}
+  .duo > div + div{border-inline-start:0;border-top:1px solid rgba(67,56,202,.12)}
+  .faq{padding:8px 20px;border-radius:24px}
+  .acc-body p{padding-inline-end:0}
+  .art{padding:20px}
+  .rule-art{min-height:360px;border-radius:24px}
+  .orbit{max-width:340px}
+  .orb-card{padding:8px;padding-inline-end:12px}
   .vs > div,.form-card{padding:24px}
-  .stage{padding:16px 16px 0;border-radius:16px 16px 0 0}
+  .stage{padding:16px 16px 0;border-radius:20px}
   .wb3{grid-template-columns:minmax(0,1fr)}
   .wb3 .aside{display:none}
   .appt:nth-child(n+5){display:none}
@@ -444,11 +511,9 @@ footer{background:var(--night);color:#EEF0F5;padding:64px 0 32px}
   .sw .tile{width:24px;height:24px;font-size:14px;border-radius:6px}
   .sw small{display:none}
   .sw .tile{grid-row:auto}
-  .med > figure,.food > figure{margin:12px}
-  .med > figure{box-shadow:0 0 0 12px var(--med-soft)}
-  .food > figure{box-shadow:0 0 0 12px var(--food-soft)}
   .planet-card{padding:32px}
   .foot{grid-template-columns:minmax(0,1fr)}
+  .cookie{inset-block-end:16px;inset-inline-end:16px;padding:16px;gap:12px;border-radius:20px}
   .prod-panel{width:calc(100vw - 48px)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -459,7 +524,13 @@ footer{background:var(--night);color:#EEF0F5;padding:64px 0 32px}
 </style>
 </head>
 <body>
+<span id="top-mark" style="position:absolute;top:2px;width:1px;height:1px" aria-hidden="true"></span>
 <a class="skip button-sm" href="#main" data-i18n="skip">Skip to content</a>
+<div class="cookie" id="cookie" role="region" aria-labelledby="ck-h" tabindex="-1" hidden>
+  <div class="cookie-top"><i class="ph ph-cookie" aria-hidden="true"></i><h2 id="ck-h" class="title-3" data-i18n="ck.h">Can we remember your language?</h2></div>
+  <p class="body-6 sec"><span data-i18n="ck.p">We would save it on this device for your next visit. No ads and no tracking.</span> <a href="privacy.html" style="color:var(--accent)" data-i18n="foot.privacy">Privacy policy</a></p>
+  <div class="cookie-btns"><button class="btn btn-secondary button-sm" type="button" data-ck="no" data-i18n="ck.no">Decline</button><button class="btn btn-primary button-sm" type="button" data-ck="yes" data-i18n="ck.yes">Accept</button></div>
+</div>
 
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top" aria-label="Neptus"><img src="assets/favicon.png" alt="" width="28" height="28">Neptus</a>
@@ -502,26 +573,61 @@ footer{background:var(--night);color:#EEF0F5;padding:64px 0 32px}
 
 <!-- Hero -->
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
       <a class="news caption-4" href="#products" data-product="med"><b data-i18n="news.tag">New</b><span data-i18n="news.text">Neptus Med for Windows, with offline mode</span><i class="ph ph-arrow-right flip-x"></i></a>
       <h1 class="heading-1" data-i18n="hero.h1">Business software built for how Morocco works</h1>
       <p class="lede title-2 sec" data-i18n="hero.sub">Neptus makes subscription software for medical practices, cafés and restaurants. In French and Arabic, connected to WhatsApp, and in Neptus Med, still working when the internet is not.</p>
       <div class="ctas">
-        <a class="btn btn-primary button-md" href="#contact" data-i18n="cta.demo">Book a demo</a>
+        <a class="btn btn-primary button-md" href="#contact"><span data-i18n="cta.demo">Book a demo</span><i class="ph ph-arrow-right flip-x"></i></a>
         <a class="btn btn-secondary button-md" href="#products" data-i18n="cta.explore">Explore products</a>
       </div>
     </div>
+    <div class="orbit">
+      <svg viewBox="0 0 520 520" aria-hidden="true"><circle cx="260" cy="260" r="204" pathLength="1"/><circle cx="260" cy="260" r="256" pathLength="1"/></svg>
+      <img src="assets/planet.png" alt="" width="960" height="960">
+      <a class="orb-card orb-1" href="#products" data-product="med"><span class="tile med"><i class="ph ph-stethoscope"></i></span><span><b>Neptus Med</b><small data-i18n="tab.med.s">For doctors</small></span></a>
+      <a class="orb-card orb-2" href="#products" data-product="food"><span class="tile food"><i class="ph ph-coffee"></i></span><span><b>Neptus Food</b><small data-i18n="tab.food.s">For cafés and restaurants</small></span></a>
+    </div>
+  </div>
+</header>
 
-    <div class="switch-wrap">
+<!-- Numbers -->
+<section class="numbers" aria-label="Neptus">
+  <div class="wrap">
+    <dl class="nums reveal">
+      <div class="num"><dt class="title-2" data-i18n="num.1">products, one for each trade</dt><dd data-count="2">2</dd></div>
+      <div class="num"><dt class="title-2" data-i18n="num.2">languages, with Arabic right to left</dt><dd data-count="3">3</dd></div>
+      <div class="num"><dt class="title-2" data-i18n="num.3">days of backups in Neptus Med, at most</dt><dd data-count="90">90</dd></div>
+    </dl>
+    <div class="strip strip-in">
+    <span class="title-4" data-i18n="strip.label">One platform, made for Morocco</span>
+    <ul class="body-6">
+      <li><i class="ph ph-desktop"></i><span data-i18n="strip.1">Web and Windows</span></li>
+      <li><i class="ph ph-whatsapp-logo"></i><span data-i18n="strip.2">WhatsApp built in</span></li>
+      <li><i class="ph ph-translate"></i><span data-i18n="strip.3">French, Arabic, English</span></li>
+      <li><i class="ph ph-wifi-slash"></i><span data-i18n="strip.4">Works offline</span></li>
+      <li><i class="ph ph-lock-key"></i><span data-i18n="strip.5">Encrypted backups</span></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products" aria-labelledby="prod-h">
+  <div class="wrap">
+    <div class="prod-head reveal">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="prod.eyebrow">Products</span>
+        <h2 id="prod-h" class="heading-2" data-i18n="prod.h">Each product is built for one trade</h2>
+        <p class="title-2 sec" data-i18n="prod.p">We go deep on one kind of business at a time, so every screen matches how that team already works.</p>
+      </div>
       <div class="switch" role="tablist" data-i18n-aria="nav.products" aria-label="Products">
         <button class="sw" type="button" role="tab" data-p="med" aria-selected="true" aria-controls="stage"><span class="tile med"><i class="ph ph-stethoscope"></i></span><b>Neptus Med</b><small data-i18n="tab.med.s">For doctors</small></button>
         <button class="sw" type="button" role="tab" data-p="food" aria-selected="false" aria-controls="stage" tabindex="-1"><span class="tile food"><i class="ph ph-coffee"></i></span><b>Neptus Food</b><small data-i18n="tab.food.s">For cafés and restaurants</small></button>
       </div>
-      <p class="sw-cap body-6" id="sw-cap" data-i18n="hero.med.cap">Agenda, patient files and prescriptions for private practices</p>
     </div>
-
-    <div class="stage" id="stage" data-p="med" role="tabpanel">
+    <div class="stage reveal" id="stage" data-p="med">
       <!-- Neptus Med preview -->
       <figure class="win" data-show="med" aria-hidden="true">
         <div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Neptus Med · Agenda</span><span class="sync caption-4">Synchronisé</span></div>
@@ -585,23 +691,82 @@ Merci</div>
         </div>
       </figure>
     </div>
-  </div>
-</header>
-<p class="hero-note caption-5" data-i18n="hero.note">Product screens show sample data</p>
+    <p class="hero-note caption-5" data-i18n="hero.note">Product screens show sample data</p>
 
-<!-- Platform strip -->
-<div class="strip">
-  <div class="wrap strip-in">
-    <span class="title-4" data-i18n="strip.label">One platform, made for Morocco</span>
-    <ul class="body-6">
-      <li><i class="ph ph-desktop"></i><span data-i18n="strip.1">Web and Windows</span></li>
-      <li><i class="ph ph-whatsapp-logo"></i><span data-i18n="strip.2">WhatsApp built in</span></li>
-      <li><i class="ph ph-translate"></i><span data-i18n="strip.3">French, Arabic, English</span></li>
-      <li><i class="ph ph-wifi-slash"></i><span data-i18n="strip.4">Works offline</span></li>
-      <li><i class="ph ph-lock-key"></i><span data-i18n="strip.5">Encrypted backups</span></li>
-    </ul>
+    <article class="product med" role="tabpanel" id="panel-med" data-show="med" aria-label="Neptus Med">
+      <div class="p-copy">
+        <span class="eyebrow" data-i18n="med.eyebrow">For private medical practices</span>
+        <h3 class="heading-3">Neptus Med</h3>
+        <p class="title-2 sec" data-i18n="med.p">The agenda, patient files, prescriptions and payments of a practice in one place, shared by the doctor and the assistant.</p>
+        <div class="facts-row body-6">
+          <span><i class="ph ph-desktop"></i><span data-i18n="med.x1">Web and Windows app</span></span>
+          <span><i class="ph ph-translate"></i><span data-i18n="strip.3">French, Arabic, English</span></span>
+          <span><i class="ph ph-book-open"></i><span data-i18n="med.x3">Guides for each role</span></span>
+        </div>
+        <a class="btn btn-primary button-md" href="#contact" data-product="med"><span data-i18n="cta.demo.med">Book a Neptus Med demo</span><i class="ph ph-arrow-right flip-x"></i></a>
+      </div>
+      <ul class="feat">
+          <li><i class="ph ph-calendar-check"></i><span class="title-3" data-i18n="med.1t">Agenda and online booking</span><span class="body-6 sec" data-i18n="med.1d">The assistant runs the day, patients book from a link.</span></li>
+          <li><i class="ph ph-folder-user"></i><span class="title-3" data-i18n="med.2t">Patient files and prescriptions</span><span class="body-6 sec" data-i18n="med.2d">History, consultations and printed prescriptions in a few clicks.</span></li>
+          <li><i class="ph ph-receipt"></i><span class="title-3" data-i18n="med.3t">Cash register and receipts</span><span class="body-6 sec" data-i18n="med.3d">Every payment recorded, a receipt for every patient.</span></li>
+          <li><i class="ph ph-wifi-slash"></i><span class="title-3" data-i18n="med.4t">Works offline</span><span class="body-6 sec" data-i18n="med.4d">The practice keeps going without internet and syncs later.</span></li>
+        </ul>
+    </article>
+
+    <article class="product food" role="tabpanel" id="panel-food" data-show="food" aria-label="Neptus Food" hidden>
+      <div class="p-copy">
+        <span class="eyebrow" data-i18n="food.eyebrow">For cafés and restaurants</span>
+        <h3 class="heading-3">Neptus Food</h3>
+        <p class="title-2 sec" data-i18n="food.p">Know what is on your shelves, lose less to waste and send supplier orders on WhatsApp straight from the app.</p>
+        <div class="facts-row body-6">
+          <span><i class="ph ph-device-mobile"></i><span data-i18n="food.x1">Runs in the phone browser</span></span>
+          <span><i class="ph ph-translate"></i><span data-i18n="food.x2">French</span></span>
+        </div>
+        <a class="btn btn-primary button-md" href="#contact" data-product="food"><span data-i18n="cta.demo.food">Book a Neptus Food demo</span><i class="ph ph-arrow-right flip-x"></i></a>
+      </div>
+      <ul class="feat">
+          <li><i class="ph ph-chart-bar"></i><span class="title-3" data-i18n="food.1t">Live stock levels</span><span class="body-6 sec" data-i18n="food.1d">Every product, with what was used over the last 7 days.</span></li>
+          <li><i class="ph ph-clipboard-text"></i><span class="title-3" data-i18n="food.2t">Quick inventory count</span><span class="body-6 sec" data-i18n="food.2d">Enter what is really on the shelf, see what is missing.</span></li>
+          <li><i class="ph ph-whatsapp-logo"></i><span class="title-3" data-i18n="food.3t">Orders on WhatsApp</span><span class="body-6 sec" data-i18n="food.3d">A ready order for each supplier, sent in one tap.</span></li>
+          <li><i class="ph ph-trend-down"></i><span class="title-3" data-i18n="food.4t">Fewer losses</span><span class="body-6 sec" data-i18n="food.4d">Spot what goes missing or goes off before it costs you.</span></li>
+        </ul>
+    </article>
+
+    <div class="reveal" id="glance" style="margin-top:96px">
+      <h3 class="heading-5" style="margin-bottom:24px" data-i18n="glance.h">Products at a glance</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col" data-i18n="glance.c0">Feature</th><th scope="col"><span class="p-dot" style="background:var(--med)"></span>Neptus Med</th><th scope="col"><span class="p-dot" style="background:var(--food)"></span>Neptus Food</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="glance.r1">Made for</th><td data-i18n="glance.m1">Private doctors and their assistants</td><td data-i18n="glance.f1">Cafés and restaurants</td></tr>
+            <tr><th scope="row" data-i18n="glance.r2">Runs on</th><td data-i18n="glance.m2">Web browser and Windows app</td><td data-i18n="glance.f2">Phone and computer browser</td></tr>
+            <tr><th scope="row" data-i18n="glance.r3">Languages</th><td data-i18n="strip.3">French, Arabic, English</td><td data-i18n="food.x2">French</td></tr>
+            <tr><th scope="row" data-i18n="glance.r4">WhatsApp</th><td data-i18n="glance.m4">Patient messages</td><td data-i18n="glance.f4">Supplier orders</td></tr>
+            <tr><th scope="row" data-i18n="glance.r5">Without internet</th><td data-i18n="glance.m5">Keeps working, syncs later</td><td data-i18n="glance.f5">Online, in the browser</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+<!-- Two ways forward -->
+<section class="white" aria-label="Neptus">
+  <div class="wrap">
+    <div class="duo reveal">
+      <div>
+        <h2 class="heading-3" data-i18n="band.h">See Neptus running in your business</h2>
+        <p class="body-3 sec" data-i18n="band.p">A short call, then a free demo of the product that fits your trade.</p>
+        <a class="btn btn-primary button-md" href="#contact"><span data-i18n="cta.demo">Book a demo</span><i class="ph ph-arrow-right flip-x"></i></a>
+      </div>
+      <div>
+        <h2 class="heading-3" data-i18n="duo.h">Want to know more first?</h2>
+        <p class="body-3 sec" data-i18n="duo.p">Read the answers about price, security, languages and working offline.</p>
+        <a class="btn btn-secondary button-md" href="#faq" data-i18n="duo.b">Read the questions</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Problem to solution -->
 <section aria-labelledby="why-h">
@@ -634,96 +799,6 @@ Merci</div>
   </div>
 </section>
 
-<!-- Products -->
-<section id="products" class="white" aria-labelledby="prod-h">
-  <div class="wrap">
-    <div class="prod-head reveal">
-      <div class="sec-head">
-        <span class="eyebrow" data-i18n="prod.eyebrow">Products</span>
-        <h2 id="prod-h" class="heading-2" data-i18n="prod.h">Each product is built for one trade</h2>
-        <p class="title-2 sec" data-i18n="prod.p">We go deep on one kind of business at a time, so every screen matches how that team already works.</p>
-      </div>
-      <div class="switch" role="tablist" data-i18n-aria="nav.products" aria-label="Products">
-        <button class="sw" type="button" role="tab" data-p="med" aria-selected="true" aria-controls="panel-med"><span class="tile med"><i class="ph ph-stethoscope"></i></span><b>Neptus Med</b><small data-i18n="tab.med.s">For doctors</small></button>
-        <button class="sw" type="button" role="tab" data-p="food" aria-selected="false" aria-controls="panel-food" tabindex="-1"><span class="tile food"><i class="ph ph-coffee"></i></span><b>Neptus Food</b><small data-i18n="tab.food.s">For cafés and restaurants</small></button>
-      </div>
-    </div>
-
-    <article class="product med reveal" role="tabpanel" id="panel-med" data-show="med">
-      <div class="p-copy">
-        <span class="eyebrow" data-i18n="med.eyebrow">For private medical practices</span>
-        <h3 class="heading-3">Neptus Med</h3>
-        <p class="title-2 sec" data-i18n="med.p">The agenda, patient files, prescriptions and payments of a practice in one place, shared by the doctor and the assistant.</p>
-        <ul class="feat">
-          <li><span class="title-3" data-i18n="med.1t">Agenda and online booking</span><span class="body-6 sec" data-i18n="med.1d">The assistant runs the day, patients book from a link.</span></li>
-          <li><span class="title-3" data-i18n="med.2t">Patient files and prescriptions</span><span class="body-6 sec" data-i18n="med.2d">History, consultations and printed prescriptions in a few clicks.</span></li>
-          <li><span class="title-3" data-i18n="med.3t">Cash register and receipts</span><span class="body-6 sec" data-i18n="med.3d">Every payment recorded, a receipt for every patient.</span></li>
-          <li><span class="title-3" data-i18n="med.4t">Works offline</span><span class="body-6 sec" data-i18n="med.4d">The practice keeps going without internet and syncs later.</span></li>
-        </ul>
-        <div class="facts-row body-6">
-          <span><i class="ph ph-desktop"></i><span data-i18n="med.x1">Web and Windows app</span></span>
-          <span><i class="ph ph-translate"></i><span data-i18n="strip.3">French, Arabic, English</span></span>
-          <span><i class="ph ph-book-open"></i><span data-i18n="med.x3">Guides for each role</span></span>
-        </div>
-        <div class="ctas"><a class="btn btn-primary button-md" href="#contact" data-product="med" data-i18n="cta.demo.med">Book a Neptus Med demo</a></div>
-      </div>
-      <figure class="win" aria-hidden="true">
-        <div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Dossier patient</span><span class="sync off caption-4">Hors ligne · 3 en attente</span></div>
-        <div class="day">
-          <div class="day-head"><span class="title-3">Khadija Tazi</span><span class="caption-5 mute mono">Dossier 00418</span></div>
-          <div class="appt"><span class="mono body-6 mute">12/11</span><span class="who"><span class="title-4">Consultation</span><small>Tension 12/8, renouvellement traitement</small></span><span class="chip">Payé</span></div>
-          <div class="appt"><span class="mono body-6 mute">03/10</span><span class="who"><span class="title-4">Ordonnance</span><small>2 médicaments, imprimée</small></span><span class="chip">Imprimée</span></div>
-          <div class="appt now"><span class="mono body-6">15/12</span><span class="who"><span class="title-4">Première visite</span><small>En cours de saisie</small></span><span class="chip med">Aujourd'hui</span></div>
-        </div>
-      </figure>
-    </article>
-
-    <article class="product food" role="tabpanel" id="panel-food" data-show="food" hidden>
-      <div class="p-copy">
-        <span class="eyebrow" data-i18n="food.eyebrow">For cafés and restaurants</span>
-        <h3 class="heading-3">Neptus Food</h3>
-        <p class="title-2 sec" data-i18n="food.p">Know what is on your shelves, lose less to waste and send supplier orders on WhatsApp straight from the app.</p>
-        <ul class="feat">
-          <li><span class="title-3" data-i18n="food.1t">Live stock levels</span><span class="body-6 sec" data-i18n="food.1d">Every product, with what was used over the last 7 days.</span></li>
-          <li><span class="title-3" data-i18n="food.2t">Quick inventory count</span><span class="body-6 sec" data-i18n="food.2d">Enter what is really on the shelf, see what is missing.</span></li>
-          <li><span class="title-3" data-i18n="food.3t">Orders on WhatsApp</span><span class="body-6 sec" data-i18n="food.3d">A ready order for each supplier, sent in one tap.</span></li>
-          <li><span class="title-3" data-i18n="food.4t">Fewer losses</span><span class="body-6 sec" data-i18n="food.4d">Spot what goes missing or goes off before it costs you.</span></li>
-        </ul>
-        <div class="facts-row body-6">
-          <span><i class="ph ph-device-mobile"></i><span data-i18n="food.x1">Runs in the phone browser</span></span>
-          <span><i class="ph ph-translate"></i><span data-i18n="food.x2">French</span></span>
-        </div>
-        <div class="ctas"><a class="btn btn-primary button-md" href="#contact" data-product="food" data-i18n="cta.demo.food">Book a Neptus Food demo</a></div>
-      </div>
-      <figure class="win" aria-hidden="true">
-        <div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Inventaire · Café</span><span class="chip warn">2 écarts</span></div>
-        <div class="day">
-          <div class="srow"><span class="title-4">Café en grains</span><span class="mono body-6 mute">attendu 7,5</span><span class="q mono body-6">7,2 kg</span></div>
-          <div class="srow"><span class="title-4">Lait demi écrémé</span><span class="mono body-6 mute">attendu 12</span><span class="q mono body-6" style="color:var(--warn)">9 L</span></div>
-          <div class="srow"><span class="title-4">Croissants surgelés</span><span class="mono body-6 mute">attendu 43</span><span class="q mono body-6">43 pcs</span></div>
-          <div class="srow"><span class="title-4">Thé vert</span><span class="mono body-6 mute">attendu 3,4</span><span class="q mono body-6">3,4 kg</span></div>
-        </div>
-      </figure>
-    </article>
-
-    <div class="reveal" id="glance" style="margin-top:96px">
-      <h3 class="heading-5" style="margin-bottom:24px" data-i18n="glance.h">Products at a glance</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col" data-i18n="glance.c0">Feature</th><th scope="col"><span class="p-dot" style="background:var(--med)"></span>Neptus Med</th><th scope="col"><span class="p-dot" style="background:var(--food)"></span>Neptus Food</th></tr></thead>
-          <tbody>
-            <tr><th scope="row" data-i18n="glance.r1">Made for</th><td data-i18n="glance.m1">Private doctors and their assistants</td><td data-i18n="glance.f1">Cafés and restaurants</td></tr>
-            <tr><th scope="row" data-i18n="glance.r2">Runs on</th><td data-i18n="glance.m2">Web browser and Windows app</td><td data-i18n="glance.f2">Phone and computer browser</td></tr>
-            <tr><th scope="row" data-i18n="glance.r3">Languages</th><td data-i18n="strip.3">French, Arabic, English</td><td data-i18n="food.x2">French</td></tr>
-            <tr><th scope="row" data-i18n="glance.r4">WhatsApp</th><td data-i18n="glance.m4">Patient messages</td><td data-i18n="glance.f4">Supplier orders</td></tr>
-            <tr><th scope="row" data-i18n="glance.r5">Without internet</th><td data-i18n="glance.m5">Keeps working, syncs later</td><td data-i18n="glance.f5">Online, in the browser</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Security -->
 <section id="security" class="dark" aria-labelledby="sec-h">
   <div class="wrap sec-grid">
@@ -750,31 +825,39 @@ Merci</div>
 <!-- How we work -->
 <section class="white" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head center reveal">
       <span class="eyebrow" data-i18n="how.eyebrow">How we work</span>
       <h2 id="how-h" class="heading-2" data-i18n="how.h">We learn your trade before we build for it</h2>
     </div>
     <ol class="steps reveal">
-      <li class="step"><span class="step-n mono body-6">01</span><h3 class="heading-6" data-i18n="how.1t">We sit with your team</h3><p class="body-3 sec" data-i18n="how.1d">At the reception desk, behind the counter, in the stock room. We write down what slows people down.</p></li>
-      <li class="step"><span class="step-n mono body-6">02</span><h3 class="heading-6" data-i18n="how.2t">We build in short steps</h3><p class="body-3 sec" data-i18n="how.2d">You see working screens early and often, and we test each feature with real users before it ships.</p></li>
-      <li class="step"><span class="step-n mono body-6">03</span><h3 class="heading-6" data-i18n="how.3t">We stay beside you</h3><p class="body-3 sec" data-i18n="how.3d">Guides and videos for each role, support in French and Arabic, and updates shaped by your feedback.</p></li>
+      <li class="step"><span class="step-n"><i class="ph ph-chats-circle"></i></span><h3 class="heading-6" data-i18n="how.1t">We sit with your team</h3><p class="body-3 sec" data-i18n="how.1d">At the reception desk, behind the counter, in the stock room. We write down what slows people down.</p></li>
+      <li class="step"><span class="step-n"><i class="ph ph-stack"></i></span><h3 class="heading-6" data-i18n="how.2t">We build in short steps</h3><p class="body-3 sec" data-i18n="how.2d">You see working screens early and often, and we test each feature with real users before it ships.</p></li>
+      <li class="step"><span class="step-n"><i class="ph ph-handshake"></i></span><h3 class="heading-6" data-i18n="how.3t">We stay beside you</h3><p class="body-3 sec" data-i18n="how.3d">Guides and videos for each role, support in French and Arabic, and updates shaped by your feedback.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- Principles -->
 <section aria-labelledby="pr-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow" data-i18n="pr.eyebrow">Principles</span>
-      <h2 id="pr-h" class="heading-2" data-i18n="pr.h">Four rules every Neptus product follows</h2>
+  <div class="wrap rules">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:24px">
+        <span class="eyebrow" data-i18n="pr.eyebrow">Principles</span>
+        <h2 id="pr-h" class="heading-2" data-i18n="pr.h">Four rules every Neptus product follows</h2>
+      </div>
+      <div data-acc id="rules-acc">
+        <div class="acc-item"><h3><button class="acc-btn heading-6" type="button" aria-expanded="true" aria-controls="rule-0"><span data-i18n="pr.1t">Your data stays yours</span><i class="ph ph-caret-down"></i></button></h3><div class="acc-body open" id="rule-0"><div><p class="body-3" data-i18n="pr.1d">You can export everything at any time. We only see what we need to keep the service running.</p></div></div></div>
+        <div class="acc-item"><h3><button class="acc-btn heading-6" type="button" aria-expanded="false" aria-controls="rule-1"><span data-i18n="pr.2t">Built for real connections</span><i class="ph ph-caret-down"></i></button></h3><div class="acc-body" id="rule-1"><div><p class="body-3" data-i18n="pr.2d">Connections drop. Where it matters most, our apps keep working and catch up on their own.</p></div></div></div>
+        <div class="acc-item"><h3><button class="acc-btn heading-6" type="button" aria-expanded="false" aria-controls="rule-2"><span data-i18n="pr.3t">Your language, your formats</span><i class="ph ph-caret-down"></i></button></h3><div class="acc-body" id="rule-2"><div><p class="body-3" data-i18n="pr.3d">French and Arabic, with Moroccan dates, dirhams and phone numbers.</p></div></div></div>
+        <div class="acc-item"><h3><button class="acc-btn heading-6" type="button" aria-expanded="false" aria-controls="rule-3"><span data-i18n="pr.4t">Clear on day one</span><i class="ph ph-caret-down"></i></button></h3><div class="acc-body" id="rule-3"><div><p class="body-3" data-i18n="pr.4d">If your team needs a manual to start, we are not done. Each screen does one job well.</p></div></div></div>
+      </div>
     </div>
-    <ul class="rules reveal">
-      <li><i class="ph ph-shield-check"></i><div><h3 class="heading-6" data-i18n="pr.1t">Your data stays yours</h3><p class="body-3 sec" data-i18n="pr.1d">You can export everything at any time. We only see what we need to keep the service running.</p></div></li>
-      <li><i class="ph ph-wifi-slash"></i><div><h3 class="heading-6" data-i18n="pr.2t">Built for real connections</h3><p class="body-3 sec" data-i18n="pr.2d">Connections drop. Where it matters most, our apps keep working and catch up on their own.</p></div></li>
-      <li><i class="ph ph-translate"></i><div><h3 class="heading-6" data-i18n="pr.3t">Your language, your formats</h3><p class="body-3 sec" data-i18n="pr.3d">French and Arabic, with Moroccan dates, dirhams and phone numbers.</p></div></li>
-      <li><i class="ph ph-hand-pointing"></i><div><h3 class="heading-6" data-i18n="pr.4t">Clear on day one</h3><p class="body-3 sec" data-i18n="pr.4d">If your team needs a manual to start, we are not done. Each screen does one job well.</p></div></li>
-    </ul>
+    <div class="rule-art reveal" id="rule-art" data-k="0" aria-hidden="true">
+        <div class="art on"><figure class="win"><div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Export</span><span class="chip ok">Prêt</span></div><div class="day"><div class="line"><span><i class="ph ph-users"></i>Patients</span><i class="ph ph-check"></i></div><div class="line"><span><i class="ph ph-calendar-blank"></i>Agenda</span><i class="ph ph-check"></i></div><div class="line"><span><i class="ph ph-prescription"></i>Ordonnances</span><i class="ph ph-check"></i></div><span class="pbtn ind"><i class="ph ph-download-simple"></i>Télécharger tout</span></div></figure></div>
+        <div class="art"><figure class="win"><div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Agenda</span><span class="sync off caption-4">Hors ligne</span></div><div class="day"><div class="line"><span class="title-4">Salma Bennani</span><span class="chip ok">Enregistré</span></div><div class="line"><span class="title-4">Omar Chraibi</span><span class="chip warn">En attente</span></div><div class="line"><span class="title-4">Nadia Alaoui</span><span class="chip warn">En attente</span></div><span class="pbtn ghost"><i class="ph ph-arrows-clockwise"></i>Synchronisation au retour du réseau</span></div></figure></div>
+        <div class="art"><figure class="win"><div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Formats</span><span class="chip">Maroc</span></div><div class="day"><div class="line"><span><i class="ph ph-calendar-blank"></i>Date</span><span class="mono">15/12/2026</span></div><div class="line"><span><i class="ph ph-coins"></i>Montant</span><span class="mono">1 250,00 MAD</span></div><div class="line"><span><i class="ph ph-phone"></i>Téléphone</span><span class="mono">+212 5 00 00 00 00</span></div><div class="line"><span><i class="ph ph-translate"></i>Langue</span><span lang="ar" dir="rtl">العربية</span></div></div></figure></div>
+        <div class="art"><figure class="win"><div class="win-bar"><div class="dots"><b></b><b></b><b></b></div><span class="caption-4 mute">Nouveau rendez vous</span></div><div class="day"><div class="line"><span class="mute">Patient</span><span class="title-4">Khadija Tazi</span></div><div class="line"><span class="mute">Jour</span><span class="mono">15/12</span></div><div class="line"><span class="mute">Heure</span><span class="mono">10:15</span></div><span class="pbtn rose"><i class="ph ph-check"></i>Confirmer</span></div></figure></div>
+    </div>
   </div>
 </section>
 
@@ -787,14 +870,13 @@ Merci</div>
       <p class="title-2 sec" data-i18n="co.p1">Neptus builds subscription software that replaces the scattered, outdated tools small businesses still rely on. We start with the trades we know best and add one at a time.</p>
       <p class="body-3 sec" data-i18n="co.p2">The name comes from Neptune: deep, calm, and with far more going on beneath the surface than it shows. We want our software to work the same way. The hard thinking stays inside, and what reaches your screen is clear.</p>
       <dl class="figs">
-        <div class="fig"><dt class="body-6 mute" data-i18n="co.f1">Products</dt><dd class="n mono">2</dd></div>
-        <div class="fig"><dt class="body-6 mute" data-i18n="co.f2">Languages</dt><dd class="n mono">3</dd></div>
         <div class="fig"><dt class="body-6 mute" data-i18n="co.f3">Headquarters</dt><dd class="n" data-i18n="co.city">Rabat</dd></div>
         <div class="fig"><dt class="body-6 mute" data-i18n="co.f4">Founded</dt><dd class="n mono">2026</dd></div>
       </dl>
       <div class="team">
         <div class="person"><span class="avatar" aria-hidden="true">HM</span><div><div class="title-4">Hiba Mebrouk</div><div class="body-6 mute" data-i18n="co.ceo">CEO and cofounder</div></div></div>
         <div class="person"><span class="avatar alt" aria-hidden="true">HM</span><div><div class="title-4">Hamza Mebrouk</div><div class="body-6 mute" data-i18n="co.cto">CTO and cofounder</div></div></div>
+        <div class="person"><span class="avatar alt2" aria-hidden="true">ML</span><div><div class="title-4">Mohamed Lachaal</div><div class="body-6 mute">CINO</div></div></div>
       </div>
     </div>
     <figure class="planet-card reveal">
@@ -806,27 +888,13 @@ Merci</div>
 
 <!-- FAQ -->
 <section id="faq" aria-labelledby="faq-h">
-  <div class="wrap faq-grid">
-    <div class="sec-head reveal" style="margin-bottom:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
       <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
       <h2 id="faq-h" class="heading-2" data-i18n="faq.h">Questions we hear often</h2>
       <p class="body-3 sec"><span data-i18n="faq.p">Something else on your mind?</span> <a href="#contact" style="color:var(--accent)" data-i18n="faq.ask">Ask us directly</a></p>
     </div>
-    <dl class="faq reveal" id="faq-list"></dl>
-  </div>
-</section>
-
-<!-- Closing band -->
-<section class="cta-band" aria-labelledby="band-h">
-  <div class="wrap inner">
-    <div style="display:grid;gap:12px">
-      <h2 id="band-h" class="heading-3" data-i18n="band.h">See Neptus running in your business</h2>
-      <p class="title-2" data-i18n="band.p">A short call, then a free demo of the product that fits your trade.</p>
-    </div>
-    <div class="ctas">
-      <a class="btn btn-light button-md" href="#contact" data-i18n="cta.demo">Book a demo</a>
-      <a class="btn btn-ghost-light button-md" href="#products" data-i18n="cta.explore">Explore products</a>
-    </div>
+    <div class="faq reveal" id="faq-list" data-acc></div>
   </div>
 </section>
 
@@ -853,6 +921,25 @@ Merci</div>
     </div>
 
     <div class="form-card reveal">
+      <div class="ways" role="tablist" data-i18n-aria="way.label" aria-label="How to reach us">
+        <button class="way button-sm" type="button" role="tab" id="way-form" aria-controls="pane-form" aria-selected="true"><i class="ph ph-calendar-check"></i><span data-i18n="way.form">Demo form</span></button>
+        <button class="way button-sm" type="button" role="tab" id="way-mail" aria-controls="pane-mail" aria-selected="false" tabindex="-1"><i class="ph ph-envelope-simple"></i><span data-i18n="way.mail">Direct email</span></button>
+      </div>
+
+      <div class="way-pane" id="pane-mail" role="tabpanel" aria-labelledby="way-mail" hidden>
+        <form id="direct" novalidate>
+          <p class="body-6 sec" data-i18n="dm.p">Write us a short message. It opens in your email app, ready to send.</p>
+          <p class="to"><i class="ph ph-envelope-simple"></i><span class="sec" data-i18n="dm.to">To</span> <span class="todo ltr" id="mail-direct">{{contact email}}</span></p>
+          <div class="field"><label class="lbl" for="d-name" data-i18n="f.name">Your name</label><input id="d-name" name="name" autocomplete="name" required aria-describedby="ed-name"><span class="err" id="ed-name"></span></div>
+          <div class="field"><label class="lbl" for="d-msg" data-i18n="dm.msg">Your message</label><textarea id="d-msg" name="msg" required aria-describedby="ed-msg"></textarea><span class="err" id="ed-msg"></span></div>
+          <div class="ctas">
+            <button class="btn btn-primary button-md" type="submit"><i class="ph ph-paper-plane-tilt flip-x"></i><span data-i18n="mail.open">Open in my email app</span></button>
+            <button class="btn btn-secondary button-md" type="button" id="d-copy"><i class="ph ph-copy"></i><span data-i18n="dm.copy">Copy message</span></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="way-pane" id="pane-form" role="tabpanel" aria-labelledby="way-form">
       <form id="form" novalidate>
         <fieldset>
           <legend class="lbl" data-i18n="f.product">Which product interests you</legend>
@@ -913,6 +1000,7 @@ Merci</div>
           <button class="btn btn-secondary button-sm" type="button" data-again data-i18n="done.edit">Edit</button>
         </div>
       </div>
+      </div>
     </div>
   </div>
 </section>
@@ -930,7 +1018,7 @@ Merci</div>
       </div>
       <div><h3 data-i18n="nav.products">Products</h3><ul><li><a href="#products" data-product="med">Neptus Med</a></li><li><a href="#products" data-product="food">Neptus Food</a></li><li><a href="#glance" data-i18n="menu.compare">Compare products</a></li></ul></div>
       <div><h3 data-i18n="nav.company">Company</h3><ul><li><a href="#company" data-i18n="foot.about">About us</a></li><li><a href="#security" data-i18n="nav.security">Security</a></li><li><a href="#contact" data-i18n="cta.demo">Book a demo</a></li><li><a href="https://www.linkedin.com/company/neptus0">LinkedIn</a></li></ul></div>
-      <div><h3 data-i18n="foot.legal">Legal</h3><ul><li><a href="privacy.html" data-i18n="foot.privacy">Privacy policy</a></li><li><a href="terms.html" data-i18n="foot.terms">Terms of use</a></li></ul></div>
+      <div><h3 data-i18n="foot.legal">Legal</h3><ul><li><a href="privacy.html" data-i18n="foot.privacy">Privacy policy</a></li><li><a href="terms.html" data-i18n="foot.terms">Terms of use</a></li><li><button class="foot-link" type="button" id="ck-open" data-i18n="ck.open">Cookie settings</button></li></ul></div>
     </div>
     <div class="foot-base caption-5"><span data-i18n="foot.rights">© 2026 Neptus. All rights reserved</span><span data-i18n="ct.loc">Rabat, Morocco</span></div>
   </div>
@@ -968,8 +1056,12 @@ Merci</div>
     'hero.sub':['Neptus makes subscription software for medical practices, cafés and restaurants. In French and Arabic, connected to WhatsApp, and in Neptus Med, still working when the internet is not.','Neptus conçoit des logiciels par abonnement pour les cabinets médicaux, les cafés et les restaurants. En français et en arabe, reliés à WhatsApp, et pour Neptus Med, toujours disponibles quand internet ne l’est pas.','تطوّر Neptus برامج بالاشتراك للعيادات الطبية والمقاهي والمطاعم. بالعربية والفرنسية، مرتبطة بواتساب، ومع Neptus Med تستمر في العمل حتى عند انقطاع الإنترنت.'],
     'tab.med.s':['For doctors','Pour les médecins','للأطباء'],
     'tab.food.s':['For cafés and restaurants','Pour cafés et restaurants','للمقاهي والمطاعم'],
-    'hero.med.cap':['Agenda, patient files and prescriptions for private practices','Agenda, dossiers patients et ordonnances pour les cabinets privés','الأجندة وملفات المرضى والوصفات للعيادات الخاصة'],
-    'hero.food.cap':['Stock levels and WhatsApp supplier orders for cafés and restaurants','Niveaux de stock et commandes fournisseurs sur WhatsApp pour cafés et restaurants','مستويات المخزون وطلبيات المورّدين عبر واتساب للمقاهي والمطاعم'],
+    'num.1':['products, one for each trade','produits, un pour chaque métier','منتجان، لكل مهنة منتج'],
+    'num.2':['languages, with Arabic right to left','langues, avec l’arabe de droite à gauche','لغات، والعربية من اليمين إلى اليسار'],
+    'num.3':['days of backups in Neptus Med, at most','jours de sauvegardes à garder dans Neptus Med, au maximum','يومًا كحد أقصى لحفظ النسخ الاحتياطية في Neptus Med'],
+    'duo.h':['Want to know more first?','Envie d’en savoir plus avant ?','تريد معرفة المزيد أولًا؟'],
+    'duo.p':['Read the answers about price, security, languages and working offline.','Lisez nos réponses sur le prix, la sécurité, les langues et le mode hors ligne.','اقرأ الإجابات حول السعر والأمان واللغات والعمل دون اتصال.'],
+    'duo.b':['Read the questions','Lire les questions','اقرأ الأسئلة'],
     'hero.note':['Product screens show sample data','Les écrans montrent des données d’exemple','الشاشات تعرض بيانات تجريبية'],
     'strip.label':['One platform, made for Morocco','Une plateforme pensée pour le Maroc','منصة واحدة مصممة للمغرب'],
     'strip.1':['Web and Windows','Web et Windows','الويب وويندوز'],
@@ -1069,8 +1161,6 @@ Merci</div>
     'co.h':['A Moroccan software company that thinks before it builds','Une entreprise marocaine de logiciels qui réfléchit avant de construire','شركة برمجيات مغربية تفكر قبل أن تبني'],
     'co.p1':['Neptus builds subscription software that replaces the scattered, outdated tools small businesses still rely on. We start with the trades we know best and add one at a time.','Neptus conçoit des logiciels par abonnement qui remplacent les outils dispersés et dépassés dont dépendent encore les petites entreprises. Nous commençons par les métiers que nous connaissons le mieux et en ajoutons un à la fois.','تطوّر Neptus برامج بالاشتراك تحل محل الأدوات المتفرقة والقديمة التي لا تزال المقاولات الصغيرة تعتمد عليها. نبدأ بالمهن التي نعرفها جيدًا ونضيف مهنة في كل مرة.'],
     'co.p2':['The name comes from Neptune: deep, calm, and with far more going on beneath the surface than it shows. We want our software to work the same way. The hard thinking stays inside, and what reaches your screen is clear.','Le nom vient de Neptune : profonde, calme, avec bien plus sous la surface qu’il n’y paraît. Nous voulons que nos logiciels fonctionnent de la même façon. La réflexion difficile reste à l’intérieur, et ce qui arrive à l’écran est clair.','الاسم مستوحى من كوكب نبتون: عميق وهادئ، وتحت سطحه أكثر بكثير مما يظهر. ونريد لبرامجنا أن تعمل بالطريقة نفسها: التفكير الصعب يبقى في الداخل، وما يصل إلى شاشتك واضح.'],
-    'co.f1':['Products','Produits','منتجات'],
-    'co.f2':['Languages','Langues','لغات'],
     'co.f3':['Headquarters','Siège','المقر'],
     'co.f4':['Founded','Fondée en','سنة التأسيس'],
     'co.city':['Rabat','Rabat','الرباط'],
@@ -1121,6 +1211,16 @@ Merci</div>
     'sent.p2':['to set a time for your demo.','pour fixer l’heure de votre démo.','لتحديد موعد عرضك التجريبي.'],
     'mail.h':['Last step: send it from your email','Dernière étape : envoyez la depuis votre email','الخطوة الأخيرة: أرسله من بريدك'],
     'mail.p':['Your request is ready. Open it in your email app and press send, or copy it and send it to','Votre demande est prête. Ouvrez la dans votre messagerie et appuyez sur envoyer, ou copiez la et envoyez la à','طلبك جاهز. افتحه في تطبيق البريد واضغط إرسال، أو انسخه وأرسله إلى'],
+    'way.label':['How to reach us','Comment nous joindre','كيف تتواصل معنا'],
+    'way.form':['Demo form','Formulaire de démo','نموذج العرض'],
+    'way.mail':['Direct email','Email direct','بريد مباشر'],
+    'dm.p':['Write us a short message. It opens in your email app, ready to send.','Écrivez nous un court message. Il s’ouvre dans votre messagerie, prêt à envoyer.','اكتب لنا رسالة قصيرة. ستُفتح في تطبيق البريد جاهزة للإرسال.'],
+    'dm.to':['To','À','إلى'],
+    'dm.msg':['Your message','Votre message','رسالتك'],
+    'dm.copy':['Copy message','Copier le message','نسخ الرسالة'],
+    'dm.copied':['Copied','Copié','تم النسخ'],
+    'dm.subject':['Message from','Message de','رسالة من'],
+    'dm.e':['Write a short message','Écrivez un court message','اكتب رسالة قصيرة'],
     'mail.open':['Open in my email app','Ouvrir dans ma messagerie','فتح في تطبيق البريد'],
     'done.copy':['Copy request','Copier la demande','نسخ الطلب'],
     'done.copied':['Copied','Copiée','تم النسخ'],
@@ -1147,6 +1247,11 @@ Merci</div>
     'm.msg':['Notes','Remarques','ملاحظات'],
     'foot.tag':['Business software built for how Morocco works. Made in Rabat.','Des logiciels de gestion pensés pour le Maroc. Conçus à Rabat.','برامج تسيير مصممة لطريقة العمل في المغرب. صُنعت في الرباط.'],
     'foot.about':['About us','À propos','من نحن'],
+    'ck.h':['Can we remember your language?','Pouvons nous retenir votre langue ?','هل نتذكر لغتك؟'],
+    'ck.p':['We would save it on this device for your next visit. No ads and no tracking.','Elle serait gardée sur cet appareil pour votre prochaine visite. Ni publicité, ni suivi.','سنحفظها على هذا الجهاز لزيارتك القادمة. بلا إعلانات وبلا تتبع.'],
+    'ck.no':['Decline','Refuser','رفض'],
+    'ck.yes':['Accept','Accepter','قبول'],
+    'ck.open':['Cookie settings','Gérer les cookies','إعدادات ملفات تعريف الارتباط'],
     'foot.legal':['Legal','Mentions légales','قانوني'],
     'foot.privacy':['Privacy policy','Politique de confidentialité','سياسة الخصوصية'],
     'foot.terms':['Terms of use','Conditions d’utilisation','شروط الاستخدام'],
@@ -1193,6 +1298,8 @@ Merci</div>
   const t = k => { const v = I18N[k]; return v ? (v[LANGS.indexOf(lang)] || v[0]) : k; };
   const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const load = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const forget = k => { try { localStorage.removeItem(k); } catch (e) {} };
+  let consent = load('neptus-cookies');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- tagline ---------- */
@@ -1210,8 +1317,8 @@ Merci</div>
   if (!reduce) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateTag); } }, { passive: true });
 
   const renderFaq = () => {
-    document.getElementById('faq-list').innerHTML = FAQ[lang].map(([q, a]) =>
-      `<details><summary class="title-3">${q}<i class="ph ph-plus"></i></summary><dd class="body-3">${a}</dd></details>`).join('');
+    document.getElementById('faq-list').innerHTML = FAQ[lang].map(([q, a], n) =>
+      `<div class="acc-item"><h3><button class="acc-btn title-3" type="button" aria-expanded="false" aria-controls="faq-${n}"><span>${q}</span><i class="ph ph-caret-down"></i></button></h3><div class="acc-body" id="faq-${n}"><div><p class="body-3">${a}</p></div></div></div>`).join('');
   };
 
   /* ---------- form rules (declared early: language changes re-check fields) ---------- */
@@ -1228,6 +1335,23 @@ Merci</div>
     el.setAttribute('aria-invalid', !!msg);
     return !msg;
   };
+
+  /* ---------- accordions: one open at a time, the picture follows ---------- */
+  document.querySelectorAll('[data-acc]').forEach(acc => acc.addEventListener('click', e => {
+    const btn = e.target.closest('.acc-btn');
+    if (!btn) return;
+    const isRules = acc.id === 'rules-acc';
+    const open = isRules || btn.getAttribute('aria-expanded') !== 'true';
+    acc.querySelectorAll('.acc-btn').forEach((b, i) => {
+      const on = b === btn && open;
+      b.setAttribute('aria-expanded', on);
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', on);
+      if (isRules && on) {
+        document.getElementById('rule-art').dataset.k = i;
+        document.querySelectorAll('.art').forEach((a, k) => a.classList.toggle('on', k === i));
+      }
+    });
+  }));
 
   /* ---------- dropdowns (products menu, language menu) ---------- */
   const dds = [...document.querySelectorAll('[data-dd]')];
@@ -1263,16 +1387,19 @@ Merci</div>
     renderFaq(); renderTagline();
     form.querySelectorAll('[aria-invalid=true]').forEach(check);
     if (!document.getElementById('done-mail').hidden) buildMail();
-    store('neptus-lang', lang);
+    document.querySelectorAll('#direct [aria-invalid=true]').forEach(el => directCheck(el.name));
+    if (consent === 'yes') store('neptus-lang', lang);
   };
   document.querySelectorAll('.lang-opt, .foot-lang button').forEach(b => b.addEventListener('click', () => {
-    setLang(b.dataset.l);
+    if (b.dataset.l !== lang) {
+      if (reduce) setLang(b.dataset.l);
+      else { document.body.classList.add('swap'); setTimeout(() => { setLang(b.dataset.l); document.body.classList.remove('swap'); }, 200); }
+    }
     if (b.classList.contains('lang-opt')) { closeDds(); document.querySelector('.lang-btn').focus({ preventScroll: true }); }
   }));
 
   /* ---------- product switching (hero, products section, menus, form) ---------- */
   const stage = document.getElementById('stage');
-  const cap = document.getElementById('sw-cap');
   const setProduct = (p, focusTab) => {
     product = p === 'food' ? 'food' : 'med';
     stage.dataset.p = product;
@@ -1281,10 +1408,8 @@ Merci</div>
       const on = b.dataset.p === product;
       b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
     });
-    cap.dataset.i18n = 'hero.' + product + '.cap'; cap.textContent = t(cap.dataset.i18n);
     if (!formProductTouched) form.querySelector(`input[name=product][value=${product}]`).checked = true;
     if (focusTab) focusTab.focus();
-    store('neptus-product', product);
   };
   document.querySelectorAll('.switch').forEach(sw => {
     const tabs = [...sw.querySelectorAll('.sw')];
@@ -1318,6 +1443,24 @@ Merci</div>
   sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeDds(); } });
 
+  /* ---------- nav line, counting numbers ---------- */
+  const nav = document.querySelector('.nav');
+  new IntersectionObserver(([e]) => nav.classList.toggle('scrolled', !e.isIntersecting), { rootMargin: '-1px 0px 0px 0px', threshold: 1 }).observe(document.getElementById('top-mark'));
+  if (!reduce) {
+    const countObs = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      countObs.unobserve(e.target);
+      const end = +e.target.dataset.count, t0 = performance.now(), ms = 1400;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / ms);
+        e.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 4)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(n => countObs.observe(n));
+  }
+
   /* ---------- reveals and current nav item ---------- */
   const revealObs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
@@ -1325,16 +1468,20 @@ Merci</div>
   document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : revealObs.observe(el));
   const navLinks = [...document.querySelectorAll('.nav-links > a')];
   const navObs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
+    const link = navLinks.find(a => a.getAttribute('href') === '#' + e.target.id);
+    if (link) link.setAttribute('aria-current', e.isIntersecting);
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['security', 'company', 'faq', 'contact'].forEach(id => navObs.observe(document.getElementById(id)));
 
   /* ---------- demo request ---------- */
   const mailShown = CONFIG.email || '{{contact email}}';
-  ['mail-text', 'mail-to'].forEach(id => {
+  ['mail-text', 'mail-to', 'mail-direct'].forEach(id => {
     const el = document.getElementById(id);
     el.textContent = mailShown;
-    if (CONFIG.email) el.classList.remove('todo');
+    if (CONFIG.email) {
+      el.classList.remove('todo');
+      el.innerHTML = `<a href="mailto:${CONFIG.email}" style="color:var(--accent)">${CONFIG.email}</a>`;
+    }
   });
   Object.keys(rules).forEach(n => form.elements[n].addEventListener('blur', () => check(form.elements[n])));
   const donePanels = { sent: document.getElementById('done-sent'), mail: document.getElementById('done-mail') };
@@ -1404,11 +1551,64 @@ Merci</div>
     setTimeout(() => { copyLabel.textContent = t('done.copy'); }, 2400);
   });
 
+  /* ---------- direct email: a short message that opens in the visitor's email app ---------- */
+  const ways = ['form', 'mail'].map(k => document.getElementById('way-' + k));
+  const setWay = (btn, focus) => {
+    ways.forEach(b => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) btn.focus();
+  };
+  ways.forEach((b, i) => {
+    b.addEventListener('click', () => setWay(b));
+    b.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setWay(ways[1 - i], true); } });
+  });
+  const direct = document.getElementById('direct');
+  const directRules = { name: 'e.name', msg: 'dm.e' };
+  const directCheck = n => {
+    const el = direct.elements[n], ok = !!el.value.trim();
+    el.setAttribute('aria-invalid', !ok);
+    document.getElementById('ed-' + n).textContent = ok ? '' : t(directRules[n]);
+    return ok;
+  };
+  const directOk = () => {
+    const bad = Object.keys(directRules).filter(n => !directCheck(n));
+    if (bad.length) direct.elements[bad[0]].focus();
+    return !bad.length;
+  };
+  const directText = () => [t('m.hello'), '', direct.elements.msg.value.trim(), '', direct.elements.name.value.trim()].join('\n');
+  const directLink = () => `mailto:${CONFIG.email}?subject=${encodeURIComponent(`${t('dm.subject')} ${direct.elements.name.value.trim()}`)}&body=${encodeURIComponent(directText())}`;
+  Object.keys(directRules).forEach(n => direct.elements[n].addEventListener('input', () => { if (direct.elements[n].getAttribute('aria-invalid') === 'true') directCheck(n); }));
+  direct.addEventListener('submit', e => { e.preventDefault(); if (directOk()) location.href = directLink(); });
+  document.getElementById('d-copy').addEventListener('click', async e => {
+    const label = e.currentTarget.querySelector('span');
+    if (!directOk()) return;
+    try { await navigator.clipboard.writeText(directText()); label.textContent = t('dm.copied'); }
+    catch (err) { label.textContent = t('done.fail'); }
+    setTimeout(() => { label.textContent = t('dm.copy'); }, 2400);
+  });
+
   /* ---------- start ---------- */
+  /* ---------- cookie notice: nothing optional is saved before a yes ---------- */
+  const cookie = document.getElementById('cookie'), ckOpen = document.getElementById('ck-open');
+  forget('neptus-product');
+  if (!consent) cookie.hidden = false;
+  cookie.querySelectorAll('[data-ck]').forEach(b => b.addEventListener('click', () => {
+    consent = b.dataset.ck;
+    store('neptus-cookies', consent);
+    if (consent === 'yes') store('neptus-lang', lang); else forget('neptus-lang');
+    cookie.hidden = true;
+    if (cookie.dataset.reopened) ckOpen.focus({ preventScroll: true });
+  }));
+  ckOpen.addEventListener('click', () => { cookie.hidden = false; cookie.dataset.reopened = '1'; cookie.focus({ preventScroll: true }); });
+
+  if (consent !== 'yes') forget('neptus-lang');
   let startLang = load('neptus-lang');
   if (!startLang) { const nl = (navigator.language || 'en').slice(0, 2); startLang = LANGS.includes(nl) ? nl : 'en'; }
   setLang(startLang);
-  setProduct(load('neptus-product') || 'med');
+  setProduct('med');
 }
 </script>
 </body>
